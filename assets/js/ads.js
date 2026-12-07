@@ -3,6 +3,10 @@
    (placeholders) until the site's own invoke keys exist, then they are
    pasted into ADS_CONFIG below exactly like sibling sites.
    page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner.
+   Placement (build.py): verb pages carry page-top AFTER the main tables,
+   quiz pages before the quiz, language homepages mid-page; page-bottom
+   sits in the footer of every page. Slots are plain in-flow blocks with
+   an "Advertisement" label added by this loader — never overlays.
    No popunder, no social bar — ever. Empty slots remove themselves. */
 window.ADS_CONFIG = {
   slots: {
@@ -16,7 +20,7 @@ window.ADS_CONFIG = {
 (function () {
   var cfg = window.ADS_CONFIG || { slots: {} };
   function fill(slot) {
-    var code = cfg.slots[slot.getAttribute("data-slot")];
+    var code = cfg.slots[slot.getAttribute("data-ad-slot")];
     if (!code) return false;
     var label = document.createElement("div");
     label.className = "ad-label";
@@ -38,7 +42,7 @@ window.ADS_CONFIG = {
     return true;
   }
   function run() {
-    document.querySelectorAll(".ad-slot[data-slot]").forEach(function (slot) {
+    document.querySelectorAll(".ad-slot[data-ad-slot]").forEach(function (slot) {
       if (!fill(slot)) {
         /* No code yet: remove the empty slot so no blank box ever shows */
         setTimeout(function () { slot.remove(); }, 4500);

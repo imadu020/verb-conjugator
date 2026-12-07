@@ -492,9 +492,9 @@ def verb_page(lang, rec):
 {extra_note}
 <p><a class="btn" href="/{lang}/quiz/?verb={q(inf)}">{e(QUIZ_STRINGS[lang]['practise'])}</a></p>
 </section>
-{AD_SLOTS}
 {''.join(sections)}
 {legend if n_irr else ''}
+{AD_SLOTS}
 <section><h2>{e(rel_title)}</h2><div class="verb-grid">{rel_html}</div>
 <p><a href="/{lang}/{L['dir_word']}/">→ {'Todos los verbos' if lang == 'es' else ('Tous les verbes' if lang == 'fr' else 'Todos os verbos')}</a></p></section>
 {faq_html(pairs) if lang == 'es' else faq_html_fr_pt(pairs, lang)}
