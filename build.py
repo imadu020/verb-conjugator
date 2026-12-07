@@ -490,7 +490,8 @@ def verb_page(lang, rec):
 {chips_html}
 <p>{e(reg_txt)}</p>
 {extra_note}
-<p><a class="btn" href="/{lang}/quiz/?verb={q(inf)}">{e(QUIZ_STRINGS[lang]['practise'])}</a></p>
+<p><a class="btn" href="/{lang}/quiz/?verb={q(inf)}">{e(QUIZ_STRINGS[lang]['practise'])}</a>
+<button class="speak-btn" type="button" data-speak="{e(pres_line)}" data-lang="{lang}">🔊 {e(QUIZ_STRINGS[lang]['speak_present'])}</button></p>
 </section>
 {''.join(sections)}
 {legend if n_irr else ''}
@@ -499,6 +500,7 @@ def verb_page(lang, rec):
 <p><a href="/{lang}/{L['dir_word']}/">→ {'Todos los verbos' if lang == 'es' else ('Tous les verbes' if lang == 'fr' else 'Todos os verbos')}</a></p></section>
 {faq_html(pairs) if lang == 'es' else faq_html_fr_pt(pairs, lang)}
 </main>
+<script src="/assets/js/speak.js" defer></script>
 {footer({'es': 'Tablas generadas a partir de datos abiertos verificados (ver «About & data sources»). Formas según la ortografía actual.',
           'fr': "Tableaux générés à partir de données ouvertes vérifiées (voir « About & data sources »). Orthographe traditionnelle.",
           'pt': 'Tabelas geradas a partir de dados abertos verificados (ver «About & data sources»). Ortografia pós-Acordo Ortográfico.'}[lang])}
@@ -876,11 +878,23 @@ QUIZ_STRINGS = {
         best="Mejor racha: {b} · Aciertos totales: {c} de {n} — guardado solo en tu navegador",
         seeded="Estás practicando solo el verbo «{v}».", table_link="Ver su tabla completa",
         all_link="Practicar todos los verbos", empty="Elige al menos un tiempo.",
+        session="Tipo de sesión",
+        session_practice="Práctica libre (corrección al instante y repetición espaciada)",
+        session_exam="Práctica estilo examen: 20 preguntas, 30 segundos por pregunta y corrección solo al final",
+        speak="Escuchar (voz del dispositivo)",
+        speak_present="Escuchar el presente (voz del dispositivo)",
+        mastery_link="Ver mi mapa de dominio →",
+        sr_note="Repetición espaciada: cada respuesta mueve esa forma entre cajas (método de Leitner). Las formas que ya dominas dejan de preguntarse y vuelven solo cuando toca repasarlas: caja 2 a los 2 días, caja 3 a los 5 días, caja 4 a los 12 días; la caja 5 es «dominada». Todo se guarda solo en tu navegador.",
+        progress="Pregunta {i} de {n}", time_left="Tiempo: {s} s",
+        exam_done="Resultado: {c} de {n}", yours="Tu respuesta: «{g}»", no_answer="(sin respuesta)",
         promo_title="Quiz de conjugación",
         promo_txt="Pon a prueba lo que ves en las tablas: escribe las formas en presente y pretérito, con corrección al instante y tu racha guardada en tu navegador. Gratis, sin registro.",
         promo_btn="Practicar ahora →", practise="Practica este verbo en el quiz →",
         faq=[("¿De dónde salen las preguntas del quiz?", "De las mismas tablas de este sitio: cada pregunta toma una forma real de la ficha de un verbo de los 500, así que la respuesta correcta es siempre la forma de la tabla, nunca una inventada."),
              ("¿Dónde se guarda mi puntuación?", "Solo en tu navegador (localStorage): tu puntuación, tu racha actual y tu mejor racha. No hay cuentas ni se envía nada a ningún servidor."),
+             ("¿Qué es la repetición espaciada?", "Cada forma que practicas vive en una caja de Leitner guardada en tu navegador. Si aciertas, la forma sube de caja y tarda más en volver (2, 5 o 12 días); si fallas, vuelve a la caja 1. Las formas de la caja 5 se retiran como dominadas. Así el quiz deja de preguntarte lo que ya sabes."),
+             ("¿La práctica estilo examen es un examen oficial?", "No. Es solo una práctica con formato de examen — 20 preguntas, tiempo por pregunta y la corrección al final — sin ninguna afiliación ni validez oficial."),
+             ("¿Cómo funciona la pronunciación?", "El botón de escucha usa la voz de síntesis de tu propio dispositivo (la del navegador), no grabaciones de estudio; por eso se etiqueta como «voz del dispositivo»."),
              ("¿El quiz es gratis?", "Sí, como todo el sitio: gratis y sin registro.")],
     ),
     "fr": dict(
@@ -899,11 +913,23 @@ QUIZ_STRINGS = {
         best="Meilleure série : {b} · Réussites au total : {c} sur {n} — gardé uniquement dans votre navigateur",
         seeded="Vous vous entraînez sur le verbe « {v} » seulement.", table_link="Voir son tableau complet",
         all_link="S'entraîner sur tous les verbes", empty="Choisissez au moins un temps.",
+        session="Type de séance",
+        session_practice="Entraînement libre (correction immédiate et répétition espacée)",
+        session_exam="Entraînement style examen : 20 questions, 30 secondes par question, correction à la fin seulement",
+        speak="Écouter (voix de l'appareil)",
+        speak_present="Écouter le présent (voix de l'appareil)",
+        mastery_link="Voir ma carte de maîtrise →",
+        sr_note="Répétition espacée : chaque réponse fait passer la forme d'une boîte à l'autre (méthode Leitner). Les formes déjà maîtrisées ne sont plus demandées et reviennent seulement à l'échéance : boîte 2 après 2 jours, boîte 3 après 5 jours, boîte 4 après 12 jours ; la boîte 5 signifie « maîtrisée ». Tout reste dans votre navigateur.",
+        progress="Question {i} sur {n}", time_left="Temps : {s} s",
+        exam_done="Résultat : {c} sur {n}", yours="Votre réponse : « {g} »", no_answer="(sans réponse)",
         promo_title="Quiz de conjugaison",
         promo_txt="Testez ce que les tableaux vous montrent : écrivez les formes au présent et au passé composé, correction immédiate et série gardée dans votre navigateur. Gratuit, sans inscription.",
         promo_btn="S'entraîner →", practise="S'entraîner avec ce verbe →",
         faq=[("D'où viennent les questions du quiz ?", "Des mêmes tableaux que ce site : chaque question prend une forme réelle de la fiche d'un des 500 verbes, donc la bonne réponse est toujours la forme du tableau, jamais une forme inventée."),
              ("Où mon score est-il gardé ?", "Uniquement dans votre navigateur (localStorage) : votre score, votre série en cours et votre meilleure série. Aucun compte, rien n'est envoyé à un serveur."),
+             ("Qu'est-ce que la répétition espacée ?", "Chaque forme pratiquée vit dans une boîte de Leitner gardée dans votre navigateur. Réponse juste : la forme monte de boîte et revient plus tard (2, 5 ou 12 jours) ; erreur : retour à la boîte 1. Les formes de la boîte 5 sont retirées comme maîtrisées. Le quiz cesse donc de vous demander ce que vous savez déjà."),
+             ("L'entraînement style examen est-il un examen officiel ?", "Non. C'est un entraînement au format examen — 20 questions, un temps par question et la correction à la fin — sans aucune affiliation ni valeur officielle."),
+             ("Comment marche la prononciation ?", "Le bouton d'écoute utilise la voix de synthèse de votre propre appareil (celle du navigateur), pas des enregistrements de studio ; c'est pourquoi il est étiqueté « voix de l'appareil »."),
              ("Le quiz est-il gratuit ?", "Oui, comme tout le site : gratuit et sans inscription.")],
     ),
     "pt": dict(
@@ -922,14 +948,93 @@ QUIZ_STRINGS = {
         best="Melhor sequência: {b} · Acertos no total: {c} de {n} — guardado apenas no seu navegador",
         seeded="Está a praticar apenas o verbo «{v}».", table_link="Ver a tabela completa",
         all_link="Praticar todos os verbos", empty="Escolha pelo menos um tempo.",
+        session="Tipo de sessão",
+        session_practice="Prática livre (correção imediata e repetição espaçada)",
+        session_exam="Prática estilo exame: 20 perguntas, 30 segundos por pergunta e correção só no fim",
+        speak="Ouvir (voz do dispositivo)",
+        speak_present="Ouvir o presente (voz do dispositivo)",
+        mastery_link="Ver o meu mapa de domínio →",
+        sr_note="Repetição espaçada: cada resposta move essa forma entre caixas (método de Leitner). As formas que já domina deixam de ser perguntadas e só voltam quando chega a revisão: caixa 2 aos 2 dias, caixa 3 aos 5 dias, caixa 4 aos 12 dias; a caixa 5 é «dominada». Tudo fica guardado apenas no seu navegador.",
+        progress="Pergunta {i} de {n}", time_left="Tempo: {s} s",
+        exam_done="Resultado: {c} de {n}", yours="A sua resposta: «{g}»", no_answer="(sem resposta)",
         promo_title="Quiz de conjugação",
         promo_txt="Teste o que vê nas tabelas: escreva as formas no presente e no pretérito perfeito, com correção imediata e a sua sequência guardada no navegador. Grátis, sem registo.",
         promo_btn="Praticar agora →", practise="Praticar este verbo no quiz →",
         faq=[("De onde vêm as perguntas do quiz?", "Das mesmas tabelas deste site: cada pergunta usa uma forma real da ficha de um dos 500 verbos, por isso a resposta certa é sempre a forma da tabela, nunca uma inventada."),
              ("Onde fica guardada a minha pontuação?", "Apenas no seu navegador (localStorage): a pontuação, a sequência atual e a melhor sequência. Não há contas nem nada é enviado para um servidor."),
+             ("O que é a repetição espaçada?", "Cada forma que pratica vive numa caixa de Leitner guardada no seu navegador. Se acertar, a forma sobe de caixa e demora mais a voltar (2, 5 ou 12 dias); se errar, volta à caixa 1. As formas da caixa 5 são retiradas como dominadas. Assim, o quiz deixa de lhe perguntar o que já sabe."),
+             ("A prática estilo exame é um exame oficial?", "Não. É apenas uma prática em formato de exame — 20 perguntas, tempo por pergunta e a correção no fim — sem qualquer afiliação nem validade oficial."),
+             ("Como funciona a pronúncia?", "O botão de escuta usa a voz de síntese do seu próprio dispositivo (a do navegador), não gravações de estúdio; por isso é identificado como «voz do dispositivo»."),
              ("O quiz é grátis?", "Sim, como todo o site: grátis e sem registo.")],
     ),
 }
+
+
+MASTERY_PATH = {"es": "progreso", "fr": "progres", "pt": "progresso"}
+
+MASTERY_STRINGS = {
+    "es": dict(
+        title="Mi mapa de dominio — español | Verb Conjugator",
+        desc="Tu mapa de dominio en español: porcentaje de formas dominadas por tiempo, sesiones y racha de días, calculado solo de tu historial del quiz guardado en este navegador.",
+        kicker="Tu progreso", h1='Mapa de dominio: <span>español</span>',
+        lede="El porcentaje de cada tiempo sale solo de tus respuestas guardadas en este navegador: formas en las cajas 4 y 5 de Leitner entre todas las formas que has intentado en ese tiempo. Sin cuentas y sin inventar nada: si aún no has practicado, el mapa lo dice.",
+        empty="Todavía no hay práctica guardada en este navegador. Haz primero el quiz y tu mapa se irá llenando con tus propias respuestas.",
+        col_tense="Tiempo", col_pct="% dominado", col_cards="Dominadas / intentadas",
+        cell="{m} de {n}", summary="En total: {m} formas dominadas de {n} intentadas",
+        sessions="Sesiones: {n}", streak="Racha de días: {s}", back="← Volver al quiz"),
+    "fr": dict(
+        title="Ma carte de maîtrise — français | Verb Conjugator",
+        desc="Votre carte de maîtrise en français : pourcentage de formes maîtrisées par temps, séances et série de jours, calculé uniquement depuis l'historique du quiz gardé dans ce navigateur.",
+        kicker="Votre progression", h1='Carte de maîtrise : <span>français</span>',
+        lede="Le pourcentage de chaque temps vient uniquement de vos réponses gardées dans ce navigateur : formes dans les boîtes 4 et 5 de Leitner, sur toutes les formes essayées à ce temps. Aucun compte, rien d'inventé : sans entraînement, la carte le dit.",
+        empty="Aucun entraînement gardé dans ce navigateur pour l'instant. Faites d'abord le quiz : votre carte se remplira avec vos propres réponses.",
+        col_tense="Temps", col_pct="% maîtrisé", col_cards="Maîtrisées / essayées",
+        cell="{m} sur {n}", summary="Au total : {m} formes maîtrisées sur {n} essayées",
+        sessions="Séances : {n}", streak="Série de jours : {s}", back="← Retour au quiz"),
+    "pt": dict(
+        title="O meu mapa de domínio — português | Verb Conjugator",
+        desc="O seu mapa de domínio em português: percentagem de formas dominadas por tempo, sessões e sequência de dias, calculada só do seu histórico do quiz guardado neste navegador.",
+        kicker="O seu progresso", h1='Mapa de domínio: <span>português</span>',
+        lede="A percentagem de cada tempo vem só das suas respostas guardadas neste navegador: formas nas caixas 4 e 5 de Leitner entre todas as formas que tentou nesse tempo. Sem contas e sem inventar nada: se ainda não praticou, o mapa diz isso mesmo.",
+        empty="Ainda não há prática guardada neste navegador. Faça primeiro o quiz e o seu mapa vai enchendo com as suas próprias respostas.",
+        col_tense="Tempo", col_pct="% dominado", col_cards="Dominadas / tentadas",
+        cell="{m} de {n}", summary="No total: {m} formas dominadas de {n} tentadas",
+        sessions="Sessões: {n}", streak="Sequência de dias: {s}", back="← Voltar ao quiz"),
+}
+
+
+def mastery_page(lang):
+    L = LANGS[lang]
+    M = MASTERY_STRINGS[lang]
+    path = f"/{lang}/{MASTERY_PATH[lang]}/"
+    cfg = {"lang": lang,
+           "tenseLabels": {k: L["tense_labels"][k][0] for k in QUIZ_TENSES[lang]},
+           "strings": {"empty": M["empty"], "colTense": M["col_tense"], "colPct": M["col_pct"],
+                       "colCards": M["col_cards"], "cell": M["cell"], "summary": M["summary"],
+                       "sessions": M["sessions"], "streak": M["streak"]}}
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": M["title"],
+          "url": BASE + path, "description": M["desc"]}
+    body = f"""{header(f"/{lang}/")}
+<main>
+<p class="small"><a href="/">Home</a> · <a href="/{lang}/">{e(L['native'])}</a> · <a href="/{lang}/quiz/">Quiz</a></p>
+<section class="hero">
+<p class="kicker">{e(M['kicker'])}</p>
+<h1>{M['h1']}</h1>
+<p class="lede">{e(M['lede'])}</p>
+</section>
+<section data-mastery>
+<div data-mastery-body><p class="quiz-stats">{e(M['empty'])}</p></div>
+<p><a class="btn" href="/{lang}/quiz/">{e(M['back'])}</a></p>
+</section>
+</main>
+<script>window.VCM={json.dumps(cfg, ensure_ascii=False)};</script>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/mastery.js" defer></script>
+{footer({'es': 'Mapa calculado solo de tu historial del quiz en este navegador.',
+          'fr': 'Carte calculée uniquement depuis votre historique du quiz dans ce navigateur.',
+          'pt': 'Mapa calculado só do seu histórico do quiz neste navegador.'}[lang])}
+"""
+    return head(M["title"], M["desc"], path, lang, ld) + body
 
 
 def quiz_data(lang):
@@ -958,7 +1063,9 @@ def quiz_page(lang):
     cfg["strings"] = {"correct": Q["correct"], "wrong": Q["wrong"], "accent": Q["accent"],
                       "score": Q["score"], "streak": Q["streak"], "best": Q["best"],
                       "seeded": Q["seeded"], "tableLink": Q["table_link"],
-                      "allLink": Q["all_link"], "empty": Q["empty"]}
+                      "allLink": Q["all_link"], "empty": Q["empty"], "speak": Q["speak"],
+                      "progress": Q["progress"], "timeLeft": Q["time_left"],
+                      "examDone": Q["exam_done"], "yours": Q["yours"], "noAnswer": Q["no_answer"]}
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": Q["title"],
           "url": BASE + path, "description": Q["desc"]}
     body = f"""{header(f"/{lang}/")}
@@ -979,21 +1086,32 @@ def quiz_page(lang):
 <label class="quiz-opt"><input type="radio" name="quiz-mode" value="all" checked> {e(Q['mode_all'])}</label>
 <label class="quiz-opt"><input type="radio" name="quiz-mode" value="regular"> {e(Q['mode_reg'])}</label>
 </fieldset>
+<fieldset class="quiz-set"><legend>{e(Q['session'])}</legend>
+<label class="quiz-opt"><input type="radio" name="quiz-session" value="practice" checked> {e(Q['session_practice'])}</label>
+<label class="quiz-opt"><input type="radio" name="quiz-session" value="exam"> {e(Q['session_exam'])}</label>
+</fieldset>
 <button class="btn" data-quiz-start type="button">{e(Q['start'])}</button>
 <div data-quiz-play hidden>
+<p class="quiz-exam-meta" data-quiz-exam-meta hidden><span data-quiz-progress></span> · <span data-quiz-timer></span></p>
 <p class="quiz-prompt"><span class="quiz-verb" data-quiz-verb></span>
 <span class="quiz-meta" data-quiz-meta></span></p>
 <label class="finder">{e(Q['write_label'])}<input data-quiz-input type="text" placeholder="{e(Q['placeholder'])}" autocomplete="off"></label>
 <p class="quiz-feedback" data-quiz-feedback></p>
 <button class="btn" data-quiz-check type="button">{e(Q['check'])}</button>
 <button class="btn" data-quiz-next type="button" hidden>{e(Q['next'])}</button>
+<button class="btn" data-quiz-exam-submit type="button" hidden>{e(Q['next'])}</button>
+<button class="speak-btn" data-quiz-speak type="button" hidden>🔊 {e(Q['speak'])}</button>
+<div class="quiz-review" data-quiz-review hidden></div>
 </div>
 <p class="quiz-stats" data-quiz-stats></p>
+<p class="small">{e(Q['sr_note'])}</p>
+<p><a href="/{lang}/{MASTERY_PATH[lang]}/">{e(Q['mastery_link'])}</a></p>
 </section>
 {faq_html(Q['faq']) if lang == 'es' else faq_html_fr_pt(Q['faq'], lang)}
 </main>
 <script>window.VCQ={json.dumps(cfg, ensure_ascii=False)};</script>
 <script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/speak.js" defer></script>
 {footer({'es': 'Preguntas generadas de las mismas tablas verificadas de este sitio. Tu puntuación se guarda solo en tu navegador.',
           'fr': 'Questions générées à partir des mêmes tableaux vérifiés que ce site. Votre score reste dans votre navigateur.',
           'pt': 'Perguntas geradas das mesmas tabelas verificadas deste site. A sua pontuação fica só no seu navegador.'}[lang])}
@@ -1027,6 +1145,8 @@ def main():
         write(f"/{lang}/verbs-index.json", json.dumps(index, ensure_ascii=False))
         write(f"/{lang}/quiz/index.html", quiz_page(lang))
         urls.append(f"/{lang}/quiz/")
+        write(f"/{lang}/{MASTERY_PATH[lang]}/index.html", mastery_page(lang))
+        urls.append(f"/{lang}/{MASTERY_PATH[lang]}/")
         write(f"/{lang}/quiz-data.json", json.dumps(quiz_data(lang), ensure_ascii=False))
         for v in DATA[lang]:
             write(f"/{lang}/{v['infinitive']}/index.html", verb_page(lang, v))

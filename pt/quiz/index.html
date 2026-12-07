@@ -43,21 +43,32 @@
 <label class="quiz-opt"><input type="radio" name="quiz-mode" value="all" checked> Regulares e irregulares</label>
 <label class="quiz-opt"><input type="radio" name="quiz-mode" value="regular"> Só regulares</label>
 </fieldset>
+<fieldset class="quiz-set"><legend>Tipo de sessão</legend>
+<label class="quiz-opt"><input type="radio" name="quiz-session" value="practice" checked> Prática livre (correção imediata e repetição espaçada)</label>
+<label class="quiz-opt"><input type="radio" name="quiz-session" value="exam"> Prática estilo exame: 20 perguntas, 30 segundos por pergunta e correção só no fim</label>
+</fieldset>
 <button class="btn" data-quiz-start type="button">Começar</button>
 <div data-quiz-play hidden>
+<p class="quiz-exam-meta" data-quiz-exam-meta hidden><span data-quiz-progress></span> · <span data-quiz-timer></span></p>
 <p class="quiz-prompt"><span class="quiz-verb" data-quiz-verb></span>
 <span class="quiz-meta" data-quiz-meta></span></p>
 <label class="finder">Escreva a forma:<input data-quiz-input type="text" placeholder="a sua resposta…" autocomplete="off"></label>
 <p class="quiz-feedback" data-quiz-feedback></p>
 <button class="btn" data-quiz-check type="button">Verificar</button>
 <button class="btn" data-quiz-next type="button" hidden>Seguinte →</button>
+<button class="btn" data-quiz-exam-submit type="button" hidden>Seguinte →</button>
+<button class="speak-btn" data-quiz-speak type="button" hidden>🔊 Ouvir (voz do dispositivo)</button>
+<div class="quiz-review" data-quiz-review hidden></div>
 </div>
 <p class="quiz-stats" data-quiz-stats></p>
+<p class="small">Repetição espaçada: cada resposta move essa forma entre caixas (método de Leitner). As formas que já domina deixam de ser perguntadas e só voltam quando chega a revisão: caixa 2 aos 2 dias, caixa 3 aos 5 dias, caixa 4 aos 12 dias; a caixa 5 é «dominada». Tudo fica guardado apenas no seu navegador.</p>
+<p><a href="/pt/progresso/">Ver o meu mapa de domínio →</a></p>
 </section>
-<section class="faq"><h2>Perguntas frequentes</h2><h3>De onde vêm as perguntas do quiz?</h3><p>Das mesmas tabelas deste site: cada pergunta usa uma forma real da ficha de um dos 500 verbos, por isso a resposta certa é sempre a forma da tabela, nunca uma inventada.</p><h3>Onde fica guardada a minha pontuação?</h3><p>Apenas no seu navegador (localStorage): a pontuação, a sequência atual e a melhor sequência. Não há contas nem nada é enviado para um servidor.</p><h3>O quiz é grátis?</h3><p>Sim, como todo o site: grátis e sem registo.</p></section>
+<section class="faq"><h2>Perguntas frequentes</h2><h3>De onde vêm as perguntas do quiz?</h3><p>Das mesmas tabelas deste site: cada pergunta usa uma forma real da ficha de um dos 500 verbos, por isso a resposta certa é sempre a forma da tabela, nunca uma inventada.</p><h3>Onde fica guardada a minha pontuação?</h3><p>Apenas no seu navegador (localStorage): a pontuação, a sequência atual e a melhor sequência. Não há contas nem nada é enviado para um servidor.</p><h3>O que é a repetição espaçada?</h3><p>Cada forma que pratica vive numa caixa de Leitner guardada no seu navegador. Se acertar, a forma sobe de caixa e demora mais a voltar (2, 5 ou 12 dias); se errar, volta à caixa 1. As formas da caixa 5 são retiradas como dominadas. Assim, o quiz deixa de lhe perguntar o que já sabe.</p><h3>A prática estilo exame é um exame oficial?</h3><p>Não. É apenas uma prática em formato de exame — 20 perguntas, tempo por pergunta e a correção no fim — sem qualquer afiliação nem validade oficial.</p><h3>Como funciona a pronúncia?</h3><p>O botão de escuta usa a voz de síntese do seu próprio dispositivo (a do navegador), não gravações de estúdio; por isso é identificado como «voz do dispositivo».</p><h3>O quiz é grátis?</h3><p>Sim, como todo o site: grátis e sem registo.</p></section>
 </main>
-<script>window.VCQ={"lang": "pt", "persons": ["eu", "tu", "ele · ela · você", "nós", "vós", "eles · elas · vocês"], "tenseLabels": {"indicativo|presente": "Presente", "indicativo|perfeito": "Pretérito perfeito"}, "strings": {"correct": "Correto!", "wrong": "Não é essa. A forma correta é «{a}».", "accent": "Quase: a forma é essa, mas a ortografia exata é «{a}» (atenção aos acentos). Conta como erro.", "score": "Pontuação: {c} de {n}", "streak": "Sequência: {s}", "best": "Melhor sequência: {b} · Acertos no total: {c} de {n} — guardado apenas no seu navegador", "seeded": "Está a praticar apenas o verbo «{v}».", "tableLink": "Ver a tabela completa", "allLink": "Praticar todos os verbos", "empty": "Escolha pelo menos um tempo."}};</script>
+<script>window.VCQ={"lang": "pt", "persons": ["eu", "tu", "ele · ela · você", "nós", "vós", "eles · elas · vocês"], "tenseLabels": {"indicativo|presente": "Presente", "indicativo|perfeito": "Pretérito perfeito"}, "strings": {"correct": "Correto!", "wrong": "Não é essa. A forma correta é «{a}».", "accent": "Quase: a forma é essa, mas a ortografia exata é «{a}» (atenção aos acentos). Conta como erro.", "score": "Pontuação: {c} de {n}", "streak": "Sequência: {s}", "best": "Melhor sequência: {b} · Acertos no total: {c} de {n} — guardado apenas no seu navegador", "seeded": "Está a praticar apenas o verbo «{v}».", "tableLink": "Ver a tabela completa", "allLink": "Praticar todos os verbos", "empty": "Escolha pelo menos um tempo.", "speak": "Ouvir (voz do dispositivo)", "progress": "Pergunta {i} de {n}", "timeLeft": "Tempo: {s} s", "examDone": "Resultado: {c} de {n}", "yours": "A sua resposta: «{g}»", "noAnswer": "(sem resposta)"}};</script>
 <script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/speak.js" defer></script>
 <div class="sisters"><h2>More free tools from WebMint</h2>
 <div class="sister-grid"><a class="sister-card" style="--sc:#33691E" href="https://word-solver.pages.dev"><span class="sister-mark">W</span><span class="sister-body"><strong>Word Solver</strong><span>Unscramble letters, solve Wordles, win at Scrabble</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00B0FF" href="https://times-tables-world.pages.dev"><span class="sister-mark">×</span><span class="sister-body"><strong>Times Tables World</strong><span>Multiplication tables 1–20 in five languages</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#009739" href="https://nomes-brasil.pages.dev"><span class="sister-mark">N</span><span class="sister-body"><strong>Nomes do Brasil</strong><span>Brazilian baby names, meanings and real rankings</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#0277BD" href="https://cooking-times.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CookTimes</strong><span>Cooking times & safe temperatures for every food</span></span><span class="sister-go">Open →</span></a></div></div>
 <footer class="site-foot"><div class="site-foot-in">

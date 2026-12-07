@@ -178,3 +178,12 @@ table.data thead th { background: var(--soft); color: var(--brand-dark); }
 .quiz-feedback.ok { color: var(--brand-dark); }
 .quiz-feedback.bad { color: #B3261E; }
 .quiz-stats { color: var(--muted); font-size: .92rem; margin-top: 14px; }
+.speak-btn { background: var(--soft); color: var(--brand-dark); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: .9rem; cursor: pointer; margin-left: 8px; }
+.speak-btn:hover { border-color: var(--brand); }
+.quiz-exam-meta { font-weight: 700; color: var(--brand-dark); margin-top: 14px; }
+.quiz-review ol { padding-left: 1.3em; }
+.quiz-review li { margin-bottom: 12px; }
+.exam-ok { color: var(--brand-dark); font-weight: 700; }
+.exam-bad { color: #B3261E; font-weight: 700; }
+.mastery-table { max-width: 560px; }
+.mastery-table td, .mastery-table th { text-align: left; }
