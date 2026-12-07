@@ -210,6 +210,9 @@ def head(title, desc, path, lang_attr="en", extra_ld=None, og_title=None):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -232,7 +235,7 @@ def header(active=None):
         f'<a href="{href}"{" class=\"on\"" if active == href else ""}>{label}</a>'
         for href, label in links)
     return f"""<header class="site-head"><div class="head-in">
-<a class="brand" href="/"><span class="logo-mark">V</span>Verb<span>Conjugator</span></a>
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="30" height="30">Verb<span>Conjugator</span></a>
 <nav>{nav}</nav></div></header>
 """
 

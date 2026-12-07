@@ -60,9 +60,8 @@ section { margin-bottom: 8px; }
 .brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
 .brand span { opacity: .75; font-weight: 600; }
 .logo-mark {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; margin-right: 9px; border-radius: var(--r-s);
-  background: #fff; color: var(--brand); font-weight: 900; vertical-align: -7px;
+  display: inline-block;
+  width: 30px; height: 30px; margin-right: 9px; vertical-align: -7px;
 }
 .site-head nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .site-head nav a {
