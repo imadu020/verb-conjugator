@@ -26,6 +26,16 @@ body {
   line-height: 1.65; font-size: 17px;
 }
 a { color: var(--brand); }
+::selection { background: var(--tint-2); color: var(--ink); }
+/* one visible keyboard-focus treatment for every interactive element */
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 55%, #fff);
+  outline-offset: 2px; border-radius: 4px;
+}
+.site-head :focus-visible, .hero-band :focus-visible, .closing-band :focus-visible, .site-foot :focus-visible {
+  outline-color: rgba(255, 255, 255, .85);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
 h1 { font-size: clamp(2rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; }
 h1 span, .hero h1 span { color: var(--brand); }
@@ -34,6 +44,8 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 .small { font-size: .86rem; color: var(--muted); }
 main { max-width: 1180px; margin: 0 auto; padding: 0 24px 24px; }
+/* interior breadcrumb: a breath of air between the header field and the trail */
+main > p.small:first-child { margin-top: var(--s2); }
 section { margin-bottom: 8px; }
 
 /* eyebrow — one component above every section headline */
@@ -141,16 +153,18 @@ section { margin-bottom: 8px; }
 .badge.irr { background: #B42318; }
 
 /* conjugation tables — the content, given panel treatment */
-.mood-title { border-bottom: 3px solid var(--brand); padding-bottom: 4px; font-size: 1.35rem; }
+.mood-title { border-bottom: 3px solid var(--brand); padding-bottom: 4px; font-size: 1.35rem; margin-top: var(--s5); }
+.tool .mood-title { margin-top: var(--s3); }
 .tense-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 12px 0 8px; }
 .tense-card { background: #fff; border-radius: var(--r-m); overflow: hidden; box-shadow: var(--sh-1); }
-.tense-card h3 { background: var(--tint-2); margin: 0; padding: 10px 16px; font-size: 1rem; color: var(--brand-dark); }
+.tense-card h3 { background: var(--tint-2); margin: 0; padding: var(--s1) var(--s2); font-size: 1rem; color: var(--brand-dark); }
 .tense-card h3 .en { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
 table.conj { width: 100%; border-collapse: collapse; }
 table.conj th, table.conj td { padding: 8px 16px; text-align: left; font-size: 1rem; }
 table.conj th { color: var(--muted); font-weight: 600; width: 42%; border-bottom: 1px solid var(--line); }
 table.conj td { font-weight: 600; border-bottom: 1px solid var(--line); }
 table.conj tr:last-child th, table.conj tr:last-child td { border-bottom: 0; }
+table.conj tbody tr:hover th, table.conj tbody tr:hover td { background: var(--tint-1); }
 td .irr-dot { color: #B42318; font-weight: 900; }
 td.irr { color: #B42318; }
 .legend { font-size: .88rem; color: var(--muted); }
@@ -235,6 +249,11 @@ table.data thead th { background: var(--tint-2); color: var(--brand-dark); }
 .ad-slot { max-width: 1180px; margin: 14px auto; padding: 0 24px; text-align: center; }
 .ad-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
 
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .lang-card { transition: none; }
+  .card:hover, .btn:hover { transform: none; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .hero { padding: var(--s3); }
@@ -249,9 +268,12 @@ table.data thead th { background: var(--tint-2); color: var(--brand-dark); }
 /* quiz / tutor mode */
 .quiz { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--sh-1); padding: 24px; margin: 18px 0; }
 .quiz h2 { margin-top: 0; font-size: 1.5rem; }
-.quiz-set { border: 1px solid var(--line); border-radius: var(--r-s); margin: 0 0 12px; padding: 10px 14px; }
+.quiz-set { border: 1px solid var(--line); border-radius: var(--r-s); margin: 0 0 12px; padding: var(--s2); }
 .quiz-set legend { font-weight: 700; color: var(--brand-dark); padding: 0 6px; }
-.quiz-opt { display: block; padding: 5px 0; cursor: pointer; }
+.quiz-opt { display: block; padding: var(--s1) 10px; margin: 0 -10px; border-radius: var(--r-s); cursor: pointer; }
+.quiz-opt:hover { background: var(--tint-1); }
+.quiz-opt:focus-within { background: var(--tint-1); }
+.quiz-opt input { margin-right: 2px; }
 .quiz-opt .en { color: var(--muted); font-size: .88rem; }
 .quiz-seeded { background: var(--soft); border-radius: var(--r-s); padding: 9px 12px; }
 .quiz-prompt { margin-top: 18px; }
@@ -261,8 +283,9 @@ table.data thead th { background: var(--tint-2); color: var(--brand-dark); }
 .quiz-feedback.ok { color: var(--brand-dark); }
 .quiz-feedback.bad { color: #B3261E; }
 .quiz-stats { color: var(--muted); font-size: .92rem; margin-top: 14px; }
-.speak-btn { background: var(--soft); color: var(--brand-dark); border: 1px solid var(--line); border-radius: var(--r-s); padding: 4px 10px; font: inherit; font-size: .9rem; cursor: pointer; margin-left: 8px; }
+.speak-btn { background: var(--soft); color: var(--brand-dark); border: 1px solid var(--line); border-radius: var(--r-s); padding: var(--s1) 12px; font: inherit; font-size: .92rem; cursor: pointer; margin-left: 8px; vertical-align: middle; }
 .speak-btn:hover { border-color: var(--brand); }
+.speak-btn svg { vertical-align: -2px; margin-right: 3px; }
 .quiz-exam-meta { font-weight: 700; color: var(--brand-dark); margin-top: 14px; }
 .quiz-review ol { padding-left: 1.3em; }
 .quiz-review li { margin-bottom: 12px; }
@@ -270,3 +293,6 @@ table.data thead th { background: var(--tint-2); color: var(--brand-dark); }
 .exam-bad { color: #B3261E; font-weight: 700; }
 .mastery-table { max-width: 560px; }
 .mastery-table td, .mastery-table th { text-align: left; }
+/* the mastery table borrows .conj, but its header row is a real thead:
+   the 42% pronoun-column width and row-header weight must not leak into it */
+.mastery-table thead th { width: auto; background: var(--tint-2); color: var(--brand-dark); font-weight: 700; }

@@ -393,7 +393,7 @@
           esc(fill(S.yours, { g: g.given || S.noAnswer })) + "<br>" +
           '<span class="' + (ok ? "exam-ok" : "exam-bad") + '">' + esc(line) + "</span> " +
           '<button class="speak-btn" type="button" data-speak="' + esc(g.answer) +
-          '" data-lang="' + lang + '">🔊 ' + esc(S.speak) + "</button></li>";
+          '" data-lang="' + lang + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>' + esc(S.speak) + "</button></li>";
       });
       var rev = $("[data-quiz-review]");
       rev.innerHTML = "<h3>" + esc(fill(S.examDone, { c: nCorrect, n: graded.length })) + "</h3><ol>" + items + "</ol>";

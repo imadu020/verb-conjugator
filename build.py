@@ -497,7 +497,7 @@ def verb_page(lang, rec):
 <p>{e(reg_txt)}</p>
 {extra_note}
 <p><a class="btn" href="/{lang}/quiz/?verb={q(inf)}">{e(QUIZ_STRINGS[lang]['practise'])}</a>
-<button class="speak-btn" type="button" data-speak="{e(pres_line)}" data-lang="{lang}">🔊 {e(QUIZ_STRINGS[lang]['speak_present'])}</button></p>
+<button class="speak-btn" type="button" data-speak="{e(pres_line)}" data-lang="{lang}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>{e(QUIZ_STRINGS[lang]['speak_present'])}</button></p>
 </section>
 {''.join(sections)}
 {legend if n_irr else ''}
@@ -1197,7 +1197,7 @@ def quiz_page(lang):
 <button class="btn" data-quiz-check type="button">{e(Q['check'])}</button>
 <button class="btn" data-quiz-next type="button" hidden>{e(Q['next'])}</button>
 <button class="btn" data-quiz-exam-submit type="button" hidden>{e(Q['next'])}</button>
-<button class="speak-btn" data-quiz-speak type="button" hidden>🔊 {e(Q['speak'])}</button>
+<button class="speak-btn" data-quiz-speak type="button" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>{e(Q['speak'])}</button>
 <div class="quiz-review" data-quiz-review hidden></div>
 </div>
 <p class="quiz-stats" data-quiz-stats></p>
