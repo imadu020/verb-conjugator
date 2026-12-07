@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About &amp; data sources | Verb Conjugator</title>
+<meta name="description" content="How Verb Conjugator&#x27;s tables are built: open conjugation datasets, licences, cross-checks and orthography choices.">
+<link rel="canonical" href="https://verb-conjugator.pages.dev/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Verb Conjugator">
+<meta property="og:title" content="About &amp; data sources | Verb Conjugator">
+<meta property="og:description" content="How Verb Conjugator&#x27;s tables are built: open conjugation datasets, licences, cross-checks and orthography choices.">
+<meta property="og:url" content="https://verb-conjugator.pages.dev/about/">
+<meta property="og:image" content="https://verb-conjugator.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="google-site-verification" content="uQ9xg8imZjGIWRIGJfR53kr6HFTTFuTXsKVx3HOzB7U">
+<meta name="msvalidate.01" content="E5F879FBB833435C6F9525BAB29B8A7B">
+
+</head>
+<body>
+<header class="site-head"><div class="head-in">
+<a class="brand" href="/"><span class="logo-mark">V</span>Verb<span>Conjugator</span></a>
+<nav><a href="/">Home</a><a href="/es/">Español</a><a href="/fr/">Français</a><a href="/pt/">Português</a><a href="/about/" class="on">About</a></nav></div></header>
+
+<main>
+<section class="hero"><h1>About <span>Verb Conjugator</span></h1>
+<p class="lede">Verb Conjugator gives the full conjugation of the 500 most-used verbs in Spanish, French and
+Portuguese — every mood and tense on one page, irregular forms highlighted — plus tense explainers written
+natively in each language and a regular-pattern conjugator for verbs beyond the 500.</p></section>
+<section><h2>Where the data comes from</h2>
+<ul class="notes">
+<li><strong>Conjugation tables</strong> were generated with <strong>verbecc</strong> 2.1.0 (open source, LGPL-3.0),
+whose French data derives from the <strong>Verbiste</strong> project and whose Spanish/Portuguese datasets are
+community-maintained open data. The tables themselves are factual language data.</li>
+<li><strong>Cross-check:</strong> every table was independently regenerated with a second engine,
+<strong>mlconjug3</strong> (MIT). Of 80,235 compared forms, 99.90% agree; every remaining difference was
+reviewed by hand — most were errors or pre-reform spellings in one of the two engines, and the corrected
+form is what this site shows.</li>
+<li><strong>Golden check:</strong> 118 hand-verified forms of the most-searched irregular verbs
+(ser, ir, tener, estar, haber · être, avoir, aller, faire · ser, ir, ter, estar, fazer) match standard
+references exactly, and the Portuguese verb <em>ir</em> was additionally verified against a published
+reference table.</li>
+<li><strong>Verb selection</strong> follows the OpenSubtitles frequency lists (via the FrequencyWords project):
+the verbs people actually use and search, in order.</li>
+<li><strong>English meanings</strong> were written for this site, one per verb.</li>
+</ul></section>
+<section><h2>Choices we made</h2>
+<ul class="notes">
+<li><strong>Spanish</strong> tables use the full tú/vosotros paradigm (as in Spain). The Argentinian voseo is not shown.</li>
+<li><strong>Portuguese</strong> uses post-Acordo Ortográfico spelling (veem, leem, deem — not vêem, lêem, dêem) and shows all six persons, tu and vós included.</li>
+<li><strong>French</strong> uses traditional spelling (the 1990 rectifications are not applied).</li>
+<li><strong>Highlighting:</strong> a form is marked irregular when it differs from the regular paradigm of its own ending group — the same rule the built-in regular conjugator applies.</li>
+<li>A small number of verbs whose datasets disagreed with standard references were corrected by hand; each correction is documented in the project repository (DATA_SOURCES.md).</li>
+</ul></section>
+<section><h2>Licences</h2>
+<p>verbecc is distributed under the GNU Lesser General Public License v3.0; its French dataset derives from
+Verbiste (GPL/LGPL family). mlconjug3 is MIT-licensed and was used only as a cross-check. Frequency lists come
+from OpenSubtitles via FrequencyWords. This site ships generated factual tables, not the datasets themselves.</p>
+</section>
+</main>
+<div class="sisters"><h2>More free tools from WebMint</h2>
+<div class="sister-grid"><a class="sister-card" style="--sc:#33691E" href="https://word-solver.pages.dev"><span class="sister-mark">W</span><span class="sister-body"><strong>Word Solver</strong><span>Unscramble letters, solve Wordles, win at Scrabble</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00B0FF" href="https://times-tables-world.pages.dev"><span class="sister-mark">×</span><span class="sister-body"><strong>Times Tables World</strong><span>Multiplication tables 1–20 in five languages</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#009739" href="https://nomes-brasil.pages.dev"><span class="sister-mark">N</span><span class="sister-body"><strong>Nomes do Brasil</strong><span>Brazilian baby names, meanings and real rankings</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#0277BD" href="https://cooking-times.pages.dev"><span class="sister-mark">C</span><span class="sister-body"><strong>CookTimes</strong><span>Cooking times & safe temperatures for every food</span></span><span class="sister-go">Open →</span></a></div></div>
+<footer class="site-foot"><div class="site-foot-in">
+<p class="foot-note"></p>
+<p class="foot-note"><a href="/about/">About &amp; data sources</a> · <a href="/privacy/">Privacy</a> ·
+<a href="/es/">Español</a> · <a href="/fr/">Français</a> · <a href="/pt/">Português</a></p>
+</div><div class="fleet-dir"><h2>Explore the WebMint family</h2><div class="fleet-grid"><div class="fleet-group"><h3>Study &amp; Exams</h3><ul><li><a href="https://web.scholarpath.workers.dev">ScholarPath</a></li><li><a href="https://test-arena.pages.dev">Test Arena</a></li><li><a href="https://result-hub.pages.dev">Result Hub</a></li><li><a href="https://typingtesthub.pages.dev">Typing Test Hub</a></li><li><a href="https://animint.pages.dev">AniMint</a></li></ul></div><div class="fleet-group"><h3>Everyday Tools</h3><ul><li><a href="https://pricemydeal.pages.dev">PriceMyDeal</a></li><li><a href="https://cooking-times.pages.dev">CookTimes</a></li><li><a href="https://word-solver.pages.dev">Word Solver</a></li><li><a href="https://verb-conjugator.pages.dev">Verb Conjugator</a></li><li><a href="https://can-dogs-eat.pages.dev">Can Dogs Eat?</a></li><li><a href="https://times-tables-world.pages.dev">Times Tables World</a></li><li><a href="https://party-questions.pages.dev">Party Questions Hub</a></li><li><a href="https://crochet-library.pages.dev">Crochet Library</a></li></ul></div><div class="fleet-group"><h3>Create &amp; Media</h3><ul><li><a href="https://dreamlandhd.pages.dev">Dreamland</a></li><li><a href="https://clipmint-580.pages.dev">ClipMint</a></li><li><a href="https://subtitleflow.pages.dev">SubtitleFlow</a></li><li><a href="https://creatorflow.pages.dev">CreatorFlow</a></li></ul></div><div class="fleet-group"><h3>Names &amp; Life</h3><ul><li><a href="https://nomes-brasil.pages.dev">Nomes do Brasil</a></li><li><a href="https://mehndi-studio.pages.dev">Mehndi Studio</a></li></ul></div><div class="fleet-group"><h3>The Hub</h3><ul><li><a href="https://webmintpk.pages.dev">WebMint — all tools in one place</a></li></ul></div></div></div></footer>
+<div class="ad-slot" data-ad-slot="page-bottom"></div>
+<script src="/assets/js/ads.js" defer></script>
+</body>
+</html>

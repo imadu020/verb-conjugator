@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://verb-conjugator.pages.dev/sitemap.xml
