@@ -242,13 +242,13 @@ AD_BOTTOM = """<div class="ad-slot" data-ad-slot="page-bottom"></div>
 <script src="/assets/js/ads.js" defer></script>"""
 
 SISTERS = [
-    ("https://word-solver.pages.dev", "#33691E", "W", "Word Solver",
+    ("https://word-solver-94j.pages.dev", "#33691E", "W", "Word Solver",
      "Unscramble letters, solve Wordles, win at Scrabble"),
     ("https://times-tables-world.pages.dev", "#00B0FF", "×", "Times Tables World",
      "Multiplication tables 1–20 in five languages"),
     ("https://nomes-brasil.pages.dev", "#009739", "N", "Nomes do Brasil",
      "Brazilian baby names, meanings and real rankings"),
-    ("https://cooking-times.pages.dev", "#0277BD", "C", "CookTimes",
+    ("https://cooking-times-alh.pages.dev", "#0277BD", "C", "CookTimes",
      "Cooking times & safe temperatures for every food"),
 ]
 
@@ -266,13 +266,13 @@ def sisters_html():
 def directory_html():
     groups = [
         ("Study &amp; Exams", [("ScholarPath", "https://web.scholarpath.workers.dev"),
-                               ("Test Arena", "https://test-arena.pages.dev"),
+                               ("Test Arena", "https://test-arena-1nz.pages.dev"),
                                ("Result Hub", "https://result-hub.pages.dev"),
                                ("Typing Test Hub", "https://typingtesthub.pages.dev"),
                                ("AniMint", "https://animint.pages.dev")]),
         ("Everyday Tools", [("PriceMyDeal", "https://pricemydeal.pages.dev"),
-                            ("CookTimes", "https://cooking-times.pages.dev"),
-                            ("Word Solver", "https://word-solver.pages.dev"),
+                            ("CookTimes", "https://cooking-times-alh.pages.dev"),
+                            ("Word Solver", "https://word-solver-94j.pages.dev"),
                             ("Verb Conjugator", BASE),
                             ("Can Dogs Eat?", "https://can-dogs-eat.pages.dev"),
                             ("Times Tables World", "https://times-tables-world.pages.dev"),
@@ -283,7 +283,7 @@ def directory_html():
                                 ("SubtitleFlow", "https://subtitleflow.pages.dev"),
                                 ("CreatorFlow", "https://creatorflow.pages.dev")]),
         ("Names &amp; Life", [("Nomes do Brasil", "https://nomes-brasil.pages.dev"),
-                              ("Mehndi Studio", "https://mehndi-studio.pages.dev")]),
+                              ("Mehndi Studio", "https://mehndi-studio-bh9.pages.dev")]),
         ("The Hub", [("WebMint — all tools in one place", "https://webmintpk.pages.dev")]),
     ]
     out = []

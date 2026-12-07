@@ -6,7 +6,7 @@ BASE = "https://verb-conjugator.pages.dev"
 KEY = "e4b78010d9e2309515dc505f455ec35e"
 sm = urllib.request.urlopen(BASE + "/sitemap.xml", timeout=30).read().decode()
 urls = re.findall(r"<loc>(.*?)</loc>", sm)
-payload = {"host": "cooking-times.pages.dev", "key": KEY,
+payload = {"host": "verb-conjugator.pages.dev", "key": KEY,
            "keyLocation": f"{BASE}/{KEY}.txt", "urlList": urls}
 req = urllib.request.Request("https://api.indexnow.org/indexnow",
                              data=json.dumps(payload).encode(),
