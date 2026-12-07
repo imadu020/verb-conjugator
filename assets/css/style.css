@@ -162,3 +162,19 @@ table.data thead th { background: var(--soft); color: var(--brand-dark); }
   .tense-grid { grid-template-columns: 1fr; }
   .head-in { gap: 8px; }
 }
+
+/* quiz / tutor mode */
+.quiz { border: 2px solid var(--brand); border-radius: 14px; padding: 16px 18px; margin: 18px 0; }
+.quiz h2 { margin-top: 0; }
+.quiz-set { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; padding: 10px 14px; }
+.quiz-set legend { font-weight: 700; color: var(--brand-dark); padding: 0 6px; }
+.quiz-opt { display: block; padding: 5px 0; cursor: pointer; }
+.quiz-opt .en { color: var(--muted); font-size: .88rem; }
+.quiz-seeded { background: var(--soft); border-radius: 8px; padding: 9px 12px; }
+.quiz-prompt { margin-top: 18px; }
+.quiz-verb { display: block; font-size: 1.7rem; font-weight: 800; color: var(--brand-dark); }
+.quiz-meta { color: var(--muted); font-weight: 600; }
+.quiz-feedback { min-height: 1.5em; font-weight: 700; }
+.quiz-feedback.ok { color: var(--brand-dark); }
+.quiz-feedback.bad { color: #B3261E; }
+.quiz-stats { color: var(--muted); font-size: .92rem; margin-top: 14px; }

@@ -490,6 +490,7 @@ def verb_page(lang, rec):
 {chips_html}
 <p>{e(reg_txt)}</p>
 {extra_note}
+<p><a class="btn" href="/{lang}/quiz/?verb={q(inf)}">{e(QUIZ_STRINGS[lang]['practise'])}</a></p>
 </section>
 {AD_SLOTS}
 {''.join(sections)}
@@ -624,6 +625,9 @@ def lang_home(lang):
 </section>
 <section><h2>{e(top_title)}</h2><div class="verb-grid">{grid}</div>
 <p><a href="/{lang}/{L['dir_word']}/">{e(all_link)}</a></p></section>
+<section class="tool"><h2>{e(QUIZ_STRINGS[lang]['promo_title'])}</h2>
+<p>{e(QUIZ_STRINGS[lang]['promo_txt'])}</p>
+<p><a class="btn" href="/{lang}/quiz/">{e(QUIZ_STRINGS[lang]['promo_btn'])}</a></p></section>
 {AD_SLOTS}
 <section><h2>{e(expl_title)}</h2><div class="cards">{cards}</div></section>
 {tool}
@@ -822,6 +826,7 @@ information, and the conjugation tools run entirely in your browser.</p></sectio
 <section><h2>What is stored</h2>
 <ul class="notes">
 <li>Nothing about your searches is sent to us: the verb index loads once from this same site and searching happens on your device.</li>
+<li>Quiz scores and streaks are kept only in your own browser's local storage, on your device; they are never sent to us.</li>
 <li>Standard server logs (page requested, browser type, approximate region) may be kept by our hosting provider for security and statistics.</li>
 <li>When advertising is enabled on this site, the ad network may use cookies to measure and personalise ads, as described in its own policy.</li>
 </ul></section>
@@ -843,6 +848,157 @@ def not_found():
 {footer("")}
 """
     return head("404 — Verb Conjugator", "Page not found.", "/404.html", "en") + body
+
+
+# ---------------------------------------------------------------- quiz
+# Quiz tense set: present indicative + one past, per language. Keys must
+# match assets/js/quiz.js QUIZ_TENSES and the dataset's "mood|tense" keys.
+QUIZ_TENSES = {
+    "es": ["indicativo|presente", "indicativo|preterito"],
+    "fr": ["indicatif|present", "indicatif|passe_compose"],
+    "pt": ["indicativo|presente", "indicativo|perfeito"],
+}
+
+QUIZ_STRINGS = {
+    "es": dict(
+        title="Quiz de conjugación en español — practica los 500 verbos | Verb Conjugator",
+        desc="Quiz gratuito de conjugación en español: escribe la forma correcta en presente y pretérito de los 500 verbos, con corrección al instante, puntuación y racha guardadas solo en tu navegador.",
+        kicker="Modo práctica", h1='Del vistazo a la memoria: <span>quiz de conjugación</span>',
+        lede="Ver las tablas ayuda; escribir las formas las fija. Este quiz te pide una forma — verbo, tiempo y persona — y te corrige al instante. Las preguntas salen de las mismas tablas verificadas de este sitio: ni una forma inventada. Es gratis y sin registro.",
+        honest="Con honestidad: el quiz entrena la escritura de las formas, no la conversación ni la escucha. Tu puntuación y tu racha se guardan solo en este navegador; nadie más las ve.",
+        setup="Elige tu práctica", tenses="Tiempos", mode="Verbos",
+        mode_all="Regulares e irregulares", mode_reg="Solo regulares",
+        start="Empezar", write_label="Escribe la forma:", placeholder="tu respuesta…",
+        check="Comprobar", next="Siguiente →",
+        correct="¡Correcto!", wrong="No es esa. La forma correcta es «{a}».",
+        accent="Casi: la forma es esa, pero la ortografía exacta es «{a}» (fíjate en las tildes). Cuenta como fallo.",
+        score="Puntuación: {c} de {n}", streak="Racha: {s}",
+        best="Mejor racha: {b} · Aciertos totales: {c} de {n} — guardado solo en tu navegador",
+        seeded="Estás practicando solo el verbo «{v}».", table_link="Ver su tabla completa",
+        all_link="Practicar todos los verbos", empty="Elige al menos un tiempo.",
+        promo_title="Quiz de conjugación",
+        promo_txt="Pon a prueba lo que ves en las tablas: escribe las formas en presente y pretérito, con corrección al instante y tu racha guardada en tu navegador. Gratis, sin registro.",
+        promo_btn="Practicar ahora →", practise="Practica este verbo en el quiz →",
+        faq=[("¿De dónde salen las preguntas del quiz?", "De las mismas tablas de este sitio: cada pregunta toma una forma real de la ficha de un verbo de los 500, así que la respuesta correcta es siempre la forma de la tabla, nunca una inventada."),
+             ("¿Dónde se guarda mi puntuación?", "Solo en tu navegador (localStorage): tu puntuación, tu racha actual y tu mejor racha. No hay cuentas ni se envía nada a ningún servidor."),
+             ("¿El quiz es gratis?", "Sí, como todo el sitio: gratis y sin registro.")],
+    ),
+    "fr": dict(
+        title="Quiz de conjugaison française — entraînez-vous sur les 500 verbes | Verb Conjugator",
+        desc="Quiz gratuit de conjugaison française : écrivez la forme correcte au présent et au passé composé des 500 verbes, correction immédiate, score et série gardés uniquement dans votre navigateur.",
+        kicker="Mode entraînement", h1='Des tableaux à la mémoire : <span>quiz de conjugaison</span>',
+        lede="Lire les tableaux aide ; écrire les formes les ancre. Ce quiz vous demande une forme — verbe, temps et personne — et vous corrige aussitôt. Les questions viennent des mêmes tableaux vérifiés que ce site : aucune forme inventée. C'est gratuit et sans inscription.",
+        honest="En toute honnêteté : le quiz entraîne l'écriture des formes, pas la conversation ni l'écoute. Votre score et votre série sont gardés uniquement dans ce navigateur ; personne d'autre ne les voit.",
+        setup="Choisissez votre entraînement", tenses="Temps", mode="Verbes",
+        mode_all="Réguliers et irréguliers", mode_reg="Réguliers seulement",
+        start="Commencer", write_label="Écrivez la forme :", placeholder="votre réponse…",
+        check="Vérifier", next="Suivant →",
+        correct="Correct !", wrong="Non. La forme correcte est « {a} ».",
+        accent="Presque : c'est la bonne forme, mais l'orthographe exacte est « {a} » (attention aux accents). Cela compte comme une erreur.",
+        score="Score : {c} sur {n}", streak="Série : {s}",
+        best="Meilleure série : {b} · Réussites au total : {c} sur {n} — gardé uniquement dans votre navigateur",
+        seeded="Vous vous entraînez sur le verbe « {v} » seulement.", table_link="Voir son tableau complet",
+        all_link="S'entraîner sur tous les verbes", empty="Choisissez au moins un temps.",
+        promo_title="Quiz de conjugaison",
+        promo_txt="Testez ce que les tableaux vous montrent : écrivez les formes au présent et au passé composé, correction immédiate et série gardée dans votre navigateur. Gratuit, sans inscription.",
+        promo_btn="S'entraîner →", practise="S'entraîner avec ce verbe →",
+        faq=[("D'où viennent les questions du quiz ?", "Des mêmes tableaux que ce site : chaque question prend une forme réelle de la fiche d'un des 500 verbes, donc la bonne réponse est toujours la forme du tableau, jamais une forme inventée."),
+             ("Où mon score est-il gardé ?", "Uniquement dans votre navigateur (localStorage) : votre score, votre série en cours et votre meilleure série. Aucun compte, rien n'est envoyé à un serveur."),
+             ("Le quiz est-il gratuit ?", "Oui, comme tout le site : gratuit et sans inscription.")],
+    ),
+    "pt": dict(
+        title="Quiz de conjugação em português — pratique os 500 verbos | Verb Conjugator",
+        desc="Quiz gratuito de conjugação em português: escreva a forma correta no presente e no pretérito perfeito dos 500 verbos, com correção imediata, pontuação e sequência guardadas apenas no seu navegador.",
+        kicker="Modo de prática", h1='Das tabelas para a memória: <span>quiz de conjugação</span>',
+        lede="Ver as tabelas ajuda; escrever as formas fixa-as. Este quiz pede-lhe uma forma — verbo, tempo e pessoa — e corrige na hora. As perguntas vêm das mesmas tabelas verificadas deste site: nenhuma forma inventada. É grátis e sem registo.",
+        honest="Com honestidade: o quiz treina a escrita das formas, não a conversação nem a audição. A sua pontuação e a sua sequência ficam guardadas apenas neste navegador; mais ninguém as vê.",
+        setup="Escolha a sua prática", tenses="Tempos", mode="Verbos",
+        mode_all="Regulares e irregulares", mode_reg="Só regulares",
+        start="Começar", write_label="Escreva a forma:", placeholder="a sua resposta…",
+        check="Verificar", next="Seguinte →",
+        correct="Correto!", wrong="Não é essa. A forma correta é «{a}».",
+        accent="Quase: a forma é essa, mas a ortografia exata é «{a}» (atenção aos acentos). Conta como erro.",
+        score="Pontuação: {c} de {n}", streak="Sequência: {s}",
+        best="Melhor sequência: {b} · Acertos no total: {c} de {n} — guardado apenas no seu navegador",
+        seeded="Está a praticar apenas o verbo «{v}».", table_link="Ver a tabela completa",
+        all_link="Praticar todos os verbos", empty="Escolha pelo menos um tempo.",
+        promo_title="Quiz de conjugação",
+        promo_txt="Teste o que vê nas tabelas: escreva as formas no presente e no pretérito perfeito, com correção imediata e a sua sequência guardada no navegador. Grátis, sem registo.",
+        promo_btn="Praticar agora →", practise="Praticar este verbo no quiz →",
+        faq=[("De onde vêm as perguntas do quiz?", "Das mesmas tabelas deste site: cada pergunta usa uma forma real da ficha de um dos 500 verbos, por isso a resposta certa é sempre a forma da tabela, nunca uma inventada."),
+             ("Onde fica guardada a minha pontuação?", "Apenas no seu navegador (localStorage): a pontuação, a sequência atual e a melhor sequência. Não há contas nem nada é enviado para um servidor."),
+             ("O quiz é grátis?", "Sim, como todo o site: grátis e sem registo.")],
+    ),
+}
+
+
+def quiz_data(lang):
+    """Quiz dataset sliced from the SAME records the verb pages render —
+    present indicative + one past tense only, forms copied verbatim."""
+    verbs = []
+    for rec in DATA[lang]:
+        forms = {}
+        for key in QUIZ_TENSES[lang]:
+            mood, tense = key.split("|", 1)
+            forms[key] = rec["tenses"][(mood, tense)]
+        verbs.append({"i": rec["infinitive"], "r": bool(rec["regular"]), "f": forms})
+    return {"lang": lang, "verbs": verbs}
+
+
+def quiz_page(lang):
+    L = LANGS[lang]
+    Q = QUIZ_STRINGS[lang]
+    path = f"/{lang}/quiz/"
+    tense_boxes = "".join(
+        f'<label class="quiz-opt"><input type="checkbox" data-quiz-tense value="{k}" checked> '
+        f'{e(L["tense_labels"][k][0])} <span class="en">{e(L["tense_labels"][k][1])}</span></label>'
+        for k in QUIZ_TENSES[lang])
+    cfg = {"lang": lang, "persons": L["persons"],
+           "tenseLabels": {k: L["tense_labels"][k][0] for k in QUIZ_TENSES[lang]}}
+    cfg["strings"] = {"correct": Q["correct"], "wrong": Q["wrong"], "accent": Q["accent"],
+                      "score": Q["score"], "streak": Q["streak"], "best": Q["best"],
+                      "seeded": Q["seeded"], "tableLink": Q["table_link"],
+                      "allLink": Q["all_link"], "empty": Q["empty"]}
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": Q["title"],
+          "url": BASE + path, "description": Q["desc"]}
+    body = f"""{header(f"/{lang}/")}
+<main>
+<p class="small"><a href="/">Home</a> · <a href="/{lang}/">{e(L['native'])}</a></p>
+<section class="hero">
+<p class="kicker">{e(Q['kicker'])}</p>
+<h1>{Q['h1']}</h1>
+<p class="lede">{e(Q['lede'])}</p>
+<p class="small">{e(Q['honest'])}</p>
+</section>
+{AD_SLOTS}
+<section class="quiz" data-quiz>
+<h2>{e(Q['setup'])}</h2>
+<p class="quiz-seeded" data-quiz-seeded hidden></p>
+<fieldset class="quiz-set"><legend>{e(Q['tenses'])}</legend>{tense_boxes}</fieldset>
+<fieldset class="quiz-set"><legend>{e(Q['mode'])}</legend>
+<label class="quiz-opt"><input type="radio" name="quiz-mode" value="all" checked> {e(Q['mode_all'])}</label>
+<label class="quiz-opt"><input type="radio" name="quiz-mode" value="regular"> {e(Q['mode_reg'])}</label>
+</fieldset>
+<button class="btn" data-quiz-start type="button">{e(Q['start'])}</button>
+<div data-quiz-play hidden>
+<p class="quiz-prompt"><span class="quiz-verb" data-quiz-verb></span>
+<span class="quiz-meta" data-quiz-meta></span></p>
+<label class="finder">{e(Q['write_label'])}<input data-quiz-input type="text" placeholder="{e(Q['placeholder'])}" autocomplete="off"></label>
+<p class="quiz-feedback" data-quiz-feedback></p>
+<button class="btn" data-quiz-check type="button">{e(Q['check'])}</button>
+<button class="btn" data-quiz-next type="button" hidden>{e(Q['next'])}</button>
+</div>
+<p class="quiz-stats" data-quiz-stats></p>
+</section>
+{faq_html(Q['faq']) if lang == 'es' else faq_html_fr_pt(Q['faq'], lang)}
+</main>
+<script>window.VCQ={json.dumps(cfg, ensure_ascii=False)};</script>
+<script src="/assets/js/quiz.js" defer></script>
+{footer({'es': 'Preguntas generadas de las mismas tablas verificadas de este sitio. Tu puntuación se guarda solo en tu navegador.',
+          'fr': 'Questions générées à partir des mêmes tableaux vérifiés que ce site. Votre score reste dans votre navigateur.',
+          'pt': 'Perguntas geradas das mesmas tabelas verificadas deste site. A sua pontuação fica só no seu navegador.'}[lang])}
+"""
+    return head(Q["title"], Q["desc"], path, lang, ld) + body
 
 
 # ---------------------------------------------------------------- build
@@ -869,6 +1025,9 @@ def main():
         index = [{"i": v["infinitive"], "g": GLOSSES[lang][v["infinitive"]],
                   "u": q(verb_url(lang, v["infinitive"]))} for v in DATA[lang]]
         write(f"/{lang}/verbs-index.json", json.dumps(index, ensure_ascii=False))
+        write(f"/{lang}/quiz/index.html", quiz_page(lang))
+        urls.append(f"/{lang}/quiz/")
+        write(f"/{lang}/quiz-data.json", json.dumps(quiz_data(lang), ensure_ascii=False))
         for v in DATA[lang]:
             write(f"/{lang}/{v['infinitive']}/index.html", verb_page(lang, v))
             urls.append(verb_url(lang, v["infinitive"]))

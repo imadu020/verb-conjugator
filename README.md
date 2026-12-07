@@ -24,6 +24,12 @@ any other verb.
 - `tests/golden_check.py` — 118 hand-verified reference forms (all pass).
 - `assets/js/regular.js` — the regular-pattern conjugator (mirrors
   paradigms.py; tested against the dataset in `tests/regular.test.mjs`).
+- Quiz / tutor mode — `/{es,fr,pt}/quiz/` pages + `assets/js/quiz.js`:
+  drills generated only from the site's own tables (build.py emits
+  `/{lang}/quiz-data.json` from the same dataset records; present indicative
+  + one past tense, regular-only or all verbs, `?verb=` deep-link from every
+  verb page). Score/streak persist in localStorage only. Tested in
+  `tests/quiz.test.mjs` (generated answers asserted equal to table cells).
 
 ## Data & licences
 
