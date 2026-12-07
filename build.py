@@ -213,6 +213,9 @@ def head(title, desc, path, lang_attr="en", extra_ld=None, og_title=None):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 {GSC_META}
 {BING_META}
@@ -514,6 +517,59 @@ def faq_html_fr_pt(pairs, lang):
     return f'<section class="faq"><h2>{h2}</h2>{items}</section>'
 
 
+# ------------------------------------------------------- design-elevation
+def lang_stats(lang):
+    """Real proof numbers from the shipped dataset: (verbs, forms, tenses)."""
+    forms = 0
+    keys = set()
+    for rec in DATA[lang]:
+        for (mood, tense), val in rec["tenses"].items():
+            if mood == "nonfinite":
+                for k2, v2 in val.items():
+                    keys.add(("nonfinite", k2))
+                    forms += len(v2) if isinstance(v2, list) else 1
+            else:
+                keys.add((mood, tense))
+                forms += len(val) if isinstance(val, list) else 1
+    return len(DATA[lang]), forms, len(keys)
+
+
+def fmt_num(lang, n):
+    sep = {"es": ".", "fr": " ", "pt": "."}.get(lang, ",")
+    return f"{n:,}".replace(",", sep)
+
+
+HERO_VERB = {"es": ("ser", ("indicativo", "presente")),
+             "fr": ("être", ("indicatif", "present")),
+             "pt": ("ser", ("indicativo", "presente"))}
+
+
+def hero_panel(lang, link_text=None):
+    """The product visual: a real verb's real present-tense paradigm,
+    rendered by the same tense_card() the verb pages use."""
+    inf, (mood, tense) = HERO_VERB[lang]
+    rec = next(v for v in DATA[lang] if v["infinitive"] == inf)
+    card = tense_card(lang, rec, mood, tense, irr_of(lang, rec))
+    link = link_text or QUIZ_STRINGS[lang]["table_link"]
+    return (f'<div class="hero-panel"><div class="hero-panel-head">'
+            f'<span class="hp-verb">{e(inf)}</span>'
+            f'<span class="hp-gloss">{e(LANGS[lang]["native"])} · {e(GLOSSES[lang][inf])}</span>'
+            f'<a href="{q(verb_url(lang, inf))}">{e(link)} →</a></div>{card}</div>')
+
+
+def proof_row(stats):
+    items = "".join(
+        f'<div class="stat"><span class="stat-num">{e(num)}</span>'
+        f'<span class="stat-label">{e(label)}</span></div>' for num, label in stats)
+    return f'<div class="proof-row">{items}</div>'
+
+
+def closing_band(eyebrow, promise, cta_html, fine):
+    return (f'<section class="closing-band bleed"><p class="eyebrow">{e(eyebrow)}</p>'
+            f'<h2>{promise}</h2><p>{cta_html}</p>'
+            f'<p class="fine">{e(fine)}</p></section>')
+
+
 # ---------------------------------------------------------------- lang home
 def lang_home(lang):
     L = LANGS[lang]
@@ -527,6 +583,12 @@ def lang_home(lang):
     cards = "".join(
         f'<a class="card" href="/{lang}/{L["tense_dir"]}/{x["slug"]}/"><span class="card-title">{e(x["title"])}</span>'
         f'<span class="card-ex">{e(x["en"])}</span><span class="card-go">→</span></a>' for x in expl)
+    # Eyebrow strings reuse each language's existing on-page vocabulary.
+    eb = {
+        "es": ["01 · Verbos", "02 · Quiz", "03 · Tiempos", "04 · Conjugador", "05 · Preguntas"],
+        "fr": ["01 · Verbes", "02 · Quiz", "03 · Temps", "04 · Conjugueur", "05 · Questions"],
+        "pt": ["01 · Verbos", "02 · Quiz", "03 · Tempos", "04 · Conjugador", "05 · Perguntas"],
+    }[lang]
 
     if lang == "es":
         title = "Conjugador de verbos en español — todos los tiempos | Verb Conjugator"
@@ -590,6 +652,7 @@ def lang_home(lang):
     if lang == "pt":
         vc["tenseLabels"]["nonfinite|infinitivo_pessoal"] = "Infinitivo pessoal"
     tool = f"""<section class="tool" id="{L['tool_anchor']}" data-regular-tool="{lang}" data-reg-error="{e(tool_err)}">
+<p class="eyebrow">{e(eb[3])}</p>
 <h2>{e(tool_title)}</h2>
 <p>{tool_txt}</p>
 <label class="finder">{e(tool_title)}<input data-reg-input type="text" placeholder="{e(tool_ph)}" autocomplete="off"></label>
@@ -613,32 +676,49 @@ def lang_home(lang):
 
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": BASE + path,
           "description": desc}
+    n_verbs, n_forms, n_tenses = lang_stats(lang)
+    proof = proof_row([
+        (str(n_verbs), {"es": "verbos con ficha completa", "fr": "verbes avec page complète",
+                        "pt": "verbos com ficha completa"}[lang]),
+        (fmt_num(lang, n_forms), {"es": "formas", "fr": "formes", "pt": "formas"}[lang]),
+        (str(n_tenses), {"es": "tiempos", "fr": "temps", "pt": "tempos"}[lang]),
+    ])
+    note = {'es': '500 verbos con tablas completas verificadas a partir de datos abiertos. Ortografía actual; paradigma con tú/vosotros.',
+            'fr': '500 verbes avec tableaux complets vérifiés à partir de données ouvertes. Orthographe traditionnelle.',
+            'pt': '500 verbos com tabelas completas verificadas a partir de dados abertos. Ortografia pós-Acordo Ortográfico.'}[lang]
+    closing = closing_band(
+        L['native'], h1 + ".",
+        f'<a class="btn btn-light" href="/{lang}/{L["dir_word"]}/">{e(all_link)}</a>', note)
     body = f"""{header(f"/{lang}/")}
 <main>
-<section class="hero">
-<p class="kicker">{e(L['native'])}</p>
-<h1>{h1}</h1>
+<section class="hero hero-band bleed">
+<p class="eyebrow">{e(L['native'])}</p>
+<h1>{h1}.</h1>
 <p class="lede">{lede}</p>
+<div class="hero-search">
 <div data-search="{lang}" data-nomatch="{e(nomatch)}">
 <label class="finder">{e(search_label)}<input type="text" placeholder="{e(placeholder)}" autocomplete="off"></label>
 <div class="search-results" data-results></div>
 <p class="dict-status" data-status></p>
 </div>
+</div>
+{proof}
+{hero_panel(lang)}
 </section>
-<section><h2>{e(top_title)}</h2><div class="verb-grid">{grid}</div>
+<section><p class="eyebrow">{e(eb[0])}</p><h2>{e(top_title)}</h2><div class="verb-grid">{grid}</div>
 <p><a href="/{lang}/{L['dir_word']}/">{e(all_link)}</a></p></section>
-<section class="tool"><h2>{e(QUIZ_STRINGS[lang]['promo_title'])}</h2>
+<section class="tool"><p class="eyebrow">{e(eb[1])}</p><h2>{e(QUIZ_STRINGS[lang]['promo_title'])}</h2>
 <p>{e(QUIZ_STRINGS[lang]['promo_txt'])}</p>
 <p><a class="btn" href="/{lang}/quiz/">{e(QUIZ_STRINGS[lang]['promo_btn'])}</a></p></section>
 {AD_SLOTS}
-<section><h2>{e(expl_title)}</h2><div class="cards">{cards}</div></section>
+<section class="band band-tint bleed"><p class="eyebrow">{e(eb[2])}</p><h2>{e(expl_title)}</h2><div class="cards">{cards}</div></section>
 {tool}
+<p class="eyebrow">{e(eb[4])}</p>
 {faq_html(faq_pairs) if lang == 'es' else faq_html_fr_pt(faq_pairs, lang)}
+{closing}
 </main>
 <script src="/assets/js/search.js" defer></script>
-{footer({'es': '500 verbos con tablas completas verificadas a partir de datos abiertos. Ortografía actual; paradigma con tú/vosotros.',
-          'fr': '500 verbes avec tableaux complets vérifiés à partir de données ouvertes. Orthographe traditionnelle.',
-          'pt': '500 verbos com tabelas completas verificadas a partir de dados abertos. Ortografia pós-Acordo Ortográfico.'}[lang])}
+{footer(note)}
 """
     return head(title, desc, path, lang, ld) + body
 
@@ -746,27 +826,41 @@ def root_home():
     ]
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": BASE + "/",
           "description": desc}
+    total_forms = sum(lang_stats(l)[1] for l in LANGS)
+    proof = proof_row([("1,500", "verbs with full tables"),
+                       (f"{total_forms:,}", "forms"),
+                       ("3", "languages")])
+    note = "Tables generated from open, verified conjugation data — sources and licences on the About page."
+    closing = closing_band(
+        "Spanish · French · Portuguese", "Every verb. Every tense. <span>One page.</span>",
+        '<a class="btn btn-light" href="/es/">Español</a> '
+        '<a class="btn btn-light" href="/fr/">Français</a> '
+        '<a class="btn btn-light" href="/pt/">Português</a>', note)
     body = f"""{header("/")}
 <main>
-<section class="hero">
-<p class="kicker">Spanish · French · Portuguese</p>
+<section class="hero hero-band bleed">
+<p class="eyebrow">Spanish · French · Portuguese</p>
 <h1>Every verb. Every tense. <span>One page.</span></h1>
 <p class="lede">Full conjugation tables for the 500 most-used verbs in Spanish, French and Portuguese —
 indicative, subjunctive, conditional, imperative and the non-finite forms — with every irregular form
 highlighted, plus a regular-pattern conjugator for any other verb.</p>
 <div class="lang-cards">{lang_cards}</div>
+{proof}
+{hero_panel("es", "Read the whole table")}
 </section>
-<section><h2>The famous irregulars</h2><div class="verb-grid">{fgrid}</div></section>
+<section><p class="eyebrow">01 · Irregular verbs</p><h2>The famous irregulars</h2><div class="verb-grid">{fgrid}</div></section>
 {AD_SLOTS}
-<section><h2>How it works</h2>
+<section class="band band-tint bleed"><p class="eyebrow">02 · Search</p><h2>How it works</h2>
 <div class="steps">
 <div class="step"><strong>1 · Pick your language</strong>Spanish, French or Portuguese — each with its own native interface and its own 500-verb library.</div>
 <div class="step"><strong>2 · Search the infinitive</strong>Accent-insensitive search: “etre” finds être, “oir” finds oír.</div>
 <div class="step"><strong>3 · Read the whole table</strong>Every mood and tense on one page. Forms that break the regular pattern are marked in red.</div>
 </div></section>
+<p class="eyebrow">03 · Questions</p>
 {faq_html(pairs)}
+{closing}
 </main>
-{footer("Tables generated from open, verified conjugation data — sources and licences on the About page.")}
+{footer(note)}
 """
     return head(title, desc, "/", "en", ld) + body
 
