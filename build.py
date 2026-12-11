@@ -14,6 +14,8 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://verb-conjugator.pages.dev"
 BRAND = "Verb Conjugator"
+OG_LOCALE = {"en": "en_US", "es": "es_ES", "fr": "fr_FR", "pt": "pt_PT"}
+LASTMOD = "2026-12-11"  # every page regenerated with the 11 Dec SEO pass
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import paradigms  # noqa: E402
 import data_explainers  # noqa: E402
@@ -216,6 +218,10 @@ def head(title, desc, path, lang_attr="en", extra_ld=None, og_title=None, altern
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{BRAND} — Spanish, French and Portuguese conjugation tables">
+<meta property="og:locale" content="{OG_LOCALE.get(lang_attr, 'en_US')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -329,6 +335,21 @@ def faq_ld(pairs):
                        for qq, aa in pairs],
     }
 
+
+
+def breadcrumb_ld(lang, name, path):
+    items = [{"@type": "ListItem", "position": 1, "name": "Verb Conjugator", "item": BASE + "/"}]
+    if lang:
+        items.append({"@type": "ListItem", "position": 2, "name": LANGS[lang]["native"],
+                      "item": BASE + f"/{lang}/"})
+    items.append({"@type": "ListItem", "position": len(items) + 1, "name": name,
+                  "item": BASE + q(path)})
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+
+
+def webpage_ld(name, desc, path, lang_attr="en", typ="WebPage"):
+    return {"@context": "https://schema.org", "@type": typ, "name": name,
+            "description": desc, "url": BASE + q(path), "inLanguage": lang_attr}
 
 
 def pronoun_form(lang, person, form):
@@ -517,6 +538,12 @@ def verb_page(lang, rec):
         f'<a href="{q(verb_url(lang, v["infinitive"]))}"><span class="v">{e(v["infinitive"])}</span>'
         f'<span class="g">{e(GLOSSES[lang][v["infinitive"]])}</span></a>' for v in rel)
     rel_title = {"es": "Verbos relacionados", "fr": "Verbes proches", "pt": "Verbos relacionados"}[lang]
+    guide_cards = "".join(
+        f'<a class="card" href="/{lang}/{L["tense_dir"]}/{x["slug"]}/"><span class="card-title">{e(x["title"])}</span>'
+        f'<span class="card-ex">{e(x["en"])}</span><span class="card-go">→</span></a>'
+        for x in data_explainers.EXPLAINERS[lang])
+    guide_title = {"es": "Los tiempos, explicados", "fr": "Les temps, expliqués",
+                   "pt": "Os tempos, explicados"}[lang]
 
     ld = [{
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -526,7 +553,7 @@ def verb_page(lang, rec):
             {"@type": "ListItem", "position": 3, "name": inf, "item": BASE + q(path)}],
     }, {
         "@context": "https://schema.org", "@type": "DefinedTerm",
-        "name": inf, "inDefinedTermSet": f"{BASE}/{lang}/",
+        "name": inf, "inDefinedTermSet": f"{BASE}/{lang}/", "inLanguage": lang,
         "description": desc,
     }, faq_ld(pairs)]
 
@@ -552,6 +579,7 @@ def verb_page(lang, rec):
 {AD_SLOTS}
 <section><h2>{e(rel_title)}</h2><div class="verb-grid">{rel_html}</div>
 <p><a href="/{lang}/{L['dir_word']}/">→ {'Todos los verbos' if lang == 'es' else ('Tous les verbes' if lang == 'fr' else 'Todos os verbos')}</a></p></section>
+<section><h2>{e(guide_title)}</h2><div class="cards">{guide_cards}</div></section>
 {faq_html(pairs) if lang == 'es' else faq_html_fr_pt(pairs, lang)}
 </main>
 <script src="/assets/js/speak.js" defer></script>
@@ -725,8 +753,7 @@ def lang_home(lang):
                ("A conjugação é a do Brasil ou a de Portugal?", "As tabelas trazem as seis pessoas completas (eu, tu, ele/você, nós, vós, eles/vocês) na ortografia pós-Acordo Ortográfico — a mesma base serve os dois lados do Atlântico.")],
     }[lang]
 
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": BASE + path,
-          "description": desc}
+    ld = [webpage_ld(title, desc, path, lang), faq_ld(faq_pairs)]
     n_verbs, n_forms, n_tenses = lang_stats(lang)
     proof = proof_row([
         (str(n_verbs), {"es": "verbos con ficha completa", "fr": "verbes avec page complète",
@@ -737,6 +764,19 @@ def lang_home(lang):
     note = {'es': '500 verbos con tablas completas verificadas a partir de datos abiertos. Ortografía actual; paradigma con tú/vosotros.',
             'fr': '500 verbes avec tableaux complets vérifiés à partir de données ouvertes. Orthographe traditionnelle.',
             'pt': '500 verbos com tabelas completas verificadas a partir de dados abertos. Ortografia pós-Acordo Ortográfico.'}[lang]
+    hero_inf, (hero_mood, hero_tense) = HERO_VERB[lang]
+    hero_rec = next(v for v in verbs if v["infinitive"] == hero_inf)
+    hero_pres = hero_rec["tenses"][(hero_mood, hero_tense)]
+    hero_line = ", ".join(pronoun_form(lang, L["persons"][i], hero_pres[i]) for i in range(6))
+    en_sec = {
+        "es": ("Spanish verb conjugator — for English speakers",
+               f"Learning Spanish? Search any infinitive above — or a conjugated form you met in a text, like <strong>fui</strong> or <strong>tengo</strong> — and open its full conjugation chart: present, preterite, imperfect, future, subjunctive and imperative, with irregular forms marked in red. Start with <a href=\"/es/ser/\">ser</a> (to be): {e(hero_line)}. Every one of the 500 verb pages works the same way, and the <a href=\"/es/quiz/\">conjugation quiz</a> turns the charts into memory."),
+        "fr": ("French verb conjugator — for English speakers",
+               f"Learning French? Search any infinitive above — or a conjugated form you met in a text, like <strong>suis</strong> or <strong>allés</strong> — and open its full conjugation chart: présent, passé composé, imparfait, futur, subjonctif and impératif, with irregular forms marked in red and the avoir/être auxiliary shown. Start with <a href=\"/fr/%C3%AAtre/\">être</a> (to be): {e(hero_line)}. Every one of the 500 verb pages works the same way, and the <a href=\"/fr/quiz/\">conjugation quiz</a> turns the charts into memory."),
+        "pt": ("Portuguese verb conjugator — for English speakers",
+               f"Learning Portuguese? Search any infinitive above — or a conjugated form you met in a text, like <strong>fiz</strong> or <strong>sou</strong> — and open its full conjugation chart: present, preterite, imperfect, future, subjunctive, imperative and the personal infinitive, with irregular forms marked in red. Start with <a href=\"/pt/ser/\">ser</a> (to be): {e(hero_line)}. Every one of the 500 verb pages works the same way, and the <a href=\"/pt/quiz/\">conjugation quiz</a> turns the charts into memory."),
+    }[lang]
+    en_section = f'<section lang="en"><h2>{e(en_sec[0])}</h2><p>{en_sec[1]}</p></section>'
     closing = closing_band(
         L['native'], h1 + ".",
         f'<a class="btn btn-light" href="/{lang}/{L["dir_word"]}/">{e(all_link)}</a>', note)
@@ -764,6 +804,7 @@ def lang_home(lang):
 {AD_SLOTS}
 <section class="band band-tint bleed"><p class="eyebrow">{e(eb[2])}</p><h2>{e(expl_title)}</h2><div class="cards">{cards}</div></section>
 {tool}
+{en_section}
 <p class="eyebrow">{e(eb[4])}</p>
 {faq_html(faq_pairs) if lang == 'es' else faq_html_fr_pt(faq_pairs, lang)}
 {closing}
@@ -792,6 +833,12 @@ def az_index(lang):
               "fr": ("Tous les verbes français — de A à Z", "Tous les verbes français, de A à Z : les 500 fiches complètes avec tous les temps et modes, le sens en anglais et les formes irrégulières signalées en rouge."),
               "pt": ("Todos os verbos em português — de A a Z", "Todos os verbos em português, de A a Z: as 500 fichas completas com todos os tempos e modos, o significado em inglês e as formas irregulares marcadas.")}
     title, desc = titles[lang]
+    guide_cards = "".join(
+        f'<a class="card" href="/{lang}/{L["tense_dir"]}/{x["slug"]}/"><span class="card-title">{e(x["title"])}</span>'
+        f'<span class="card-ex">{e(x["en"])}</span><span class="card-go">→</span></a>'
+        for x in data_explainers.EXPLAINERS[lang])
+    guide_title = {"es": "Los tiempos, explicados", "fr": "Les temps, expliqués",
+                   "pt": "Os tempos, explicados"}[lang]
     h1 = {"es": "Todos los verbos en <span>español</span>", "fr": "Tous les verbes <span>français</span>",
           "pt": "Todos os verbos em <span>português</span>"}[lang]
     body = f"""{header(f"/{lang}/")}
@@ -799,10 +846,17 @@ def az_index(lang):
 <p class="small"><a href="/">Home</a> · <a href="/{lang}/">{e(L['native'])}</a></p>
 <section class="hero"><h1>{h1}</h1><p class="lede">{e(desc)}</p></section>
 {''.join(blocks)}
+<section><h2>{e(guide_title)}</h2><div class="cards">{guide_cards}</div>
+<p><a href="/{lang}/quiz/">Quiz →</a></p></section>
 </main>
 {footer('')}
 """
-    return head(title, desc, f"/{lang}/{L['dir_word']}/", lang) + body
+    path = f"/{lang}/{L['dir_word']}/"
+    ld = [webpage_ld(title, desc, path, lang, "CollectionPage"),
+          breadcrumb_ld(lang, title, path)]
+    return head(title, desc, path, lang, ld,
+                alternates=[("es", "/es/verbos/"), ("fr", "/fr/verbes/"),
+                            ("pt", "/pt/verbos/"), ("x-default", "/")]) + body
 
 
 # ---------------------------------------------------------------- explainer
@@ -863,6 +917,8 @@ def explainer_page(lang, x):
     ex_h = {"es": "Ejemplos completos", "fr": "Exemples complets", "pt": "Exemplos completos"}[lang]
     watch_h = {"es": "Ojo con…", "fr": "Attention à…", "pt": "Cuidado com…"}[lang]
     more_h = {"es": "Más tiempos", "fr": "Autres temps", "pt": "Mais tempos"}[lang]
+    all_verbs = {"es": "Todos los verbos de la A a la Z →", "fr": "Tous les verbes de A à Z →",
+                 "pt": "Todos os verbos de A a Z →"}[lang]
     body = f"""{header(f"/{lang}/")}
 <main>
 <p class="small"><a href="/">Home</a> · <a href="/{lang}/">{e(L['native'])}</a></p>
@@ -873,10 +929,15 @@ def explainer_page(lang, x):
 <section><h2>{ex_h}</h2>{''.join(tables)}</section>
 <section><h2>{watch_h}</h2><p>{e(x['watch'])}</p></section>
 <section><h2>{more_h}</h2><div class="cards">{others}</div></section>
+<p><a href="/{lang}/quiz/">Quiz →</a> · <a href="/{lang}/{L['dir_word']}/">{e(all_verbs)}</a></p>
 </main>
 {footer('')}
 """
-    return head(title, desc, path, lang) + body
+    ld = [{"@context": "https://schema.org", "@type": "LearningResource",
+           "name": x["title"], "description": desc, "url": BASE + q(path),
+           "inLanguage": lang, "learningResourceType": "grammar guide"},
+          breadcrumb_ld(lang, x["title"], path)]
+    return head(title, desc, path, lang, ld) + body
 
 
 # ---------------------------------------------------------------- root home
@@ -899,10 +960,11 @@ def root_home():
     pairs = [
         ("Is Verb Conjugator free?", "Yes — every table, every explainer and the regular-pattern conjugator are free, with no sign-up."),
         ("How do I know the forms are right?", "The tables come from open conjugation datasets (verbecc / Verbiste lineage), were cross-checked against a second independent engine (99.9% of 80,235 cells agree; every difference was reviewed), and the most-searched irregular verbs were verified form by form. See the About page for sources and licences."),
+        ("How do I conjugate a Spanish, French or Portuguese verb?", "Pick the language, search the infinitive (hablar, parler, falar) — or any conjugated form you have met, like fui, suis or fiz — and open the verb's page: every mood and tense is in one chart, with irregular forms marked in red."),
         ("What if my verb has no page?", "Each language has 500 full verb pages. For any other regular verb, the language homepages include a regular-pattern conjugator that builds the full table instantly — clearly labelled as the regular pattern."),
     ]
-    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": BASE + "/",
-          "description": desc}
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": BASE + "/",
+           "description": desc, "inLanguage": ["en", "es", "fr", "pt"]}, faq_ld(pairs)]
     total_forms = sum(lang_stats(l)[1] for l in LANGS)
     proof = proof_row([("1,500", "verbs with full tables"),
                        (f"{total_forms:,}", "forms"),
@@ -984,7 +1046,8 @@ from OpenSubtitles via FrequencyWords. This site ships generated factual tables,
 </main>
 {footer("")}
 """
-    return head(title, desc, "/about/", "en") + body
+    return head(title, desc, "/about/", "en",
+                [webpage_ld(title, desc, "/about/"), breadcrumb_ld(None, "About", "/about/")]) + body
 
 
 def privacy_page():
@@ -1008,7 +1071,8 @@ information, and the conjugation tools run entirely in your browser.</p></sectio
 </main>
 {footer("")}
 """
-    return head(title, desc, "/privacy/", "en") + body
+    return head(title, desc, "/privacy/", "en",
+                [webpage_ld(title, desc, "/privacy/"), breadcrumb_ld(None, "Privacy", "/privacy/")]) + body
 
 
 def not_found():
@@ -1205,7 +1269,9 @@ def mastery_page(lang):
           'fr': 'Carte calculée uniquement depuis votre historique du quiz dans ce navigateur.',
           'pt': 'Mapa calculado só do seu histórico do quiz neste navegador.'}[lang])}
 """
-    return head(M["title"], M["desc"], path, lang, ld) + body
+    return head(M["title"], M["desc"], path, lang, ld,
+                alternates=[("es", "/es/progreso/"), ("fr", "/fr/progres/"),
+                            ("pt", "/pt/progresso/"), ("x-default", "/")]) + body
 
 
 def quiz_data(lang):
@@ -1237,8 +1303,7 @@ def quiz_page(lang):
                       "allLink": Q["all_link"], "empty": Q["empty"], "speak": Q["speak"],
                       "progress": Q["progress"], "timeLeft": Q["time_left"],
                       "examDone": Q["exam_done"], "yours": Q["yours"], "noAnswer": Q["no_answer"]}
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": Q["title"],
-          "url": BASE + path, "description": Q["desc"]}
+    ld = [webpage_ld(Q["title"], Q["desc"], path, lang), faq_ld(Q["faq"])]
     body = f"""{header(f"/{lang}/")}
 <main>
 <p class="small"><a href="/">Home</a> · <a href="/{lang}/">{e(L['native'])}</a></p>
@@ -1287,7 +1352,9 @@ def quiz_page(lang):
           'fr': 'Questions générées à partir des mêmes tableaux vérifiés que ce site. Votre score reste dans votre navigateur.',
           'pt': 'Perguntas geradas das mesmas tabelas verificadas deste site. A sua pontuação fica só no seu navegador.'}[lang])}
 """
-    return head(Q["title"], Q["desc"], path, lang, ld) + body
+    return head(Q["title"], Q["desc"], path, lang, ld,
+                alternates=[("es", "/es/quiz/"), ("fr", "/fr/quiz/"),
+                            ("pt", "/pt/quiz/"), ("x-default", "/")]) + body
 
 
 # ---------------------------------------------------------------- build
@@ -1352,7 +1419,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        sm.append(f"<url><loc>{BASE}{q(u)}</loc></url>")
+        sm.append(f"<url><loc>{BASE}{q(u)}</loc><lastmod>{LASTMOD}</lastmod></url>")
     sm.append("</urlset>")
     write("/sitemap.xml", "\n".join(sm))
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
