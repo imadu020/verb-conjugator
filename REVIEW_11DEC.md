@@ -80,7 +80,7 @@ mastery map, explainers, irregular highlighting, device-voice audio.
   answer grid 2-col; no horizontal overflow (tense grid 1-col ≤640 px).
 - **SEO**: titles/descriptions fitted fleet-wide (above); hreflang
   es/fr/pt/x-default on root + language homes; BreadcrumbList schema on
-  verb pages; sitemap exact; IndexNow key present (submitted post-deploy).
+  verb pages; sitemap exact; IndexNow key file live and correct; submission attempted post-deploy, api.indexnow.org returned 403 from this VM — retry from owner session.
 - **Ads**: no Adsterra keys for this site exist in the 9 Dec inventory —
   none invented. Standard slots (page-top after tables, page-bottom
   footer) remain, empty slots self-remove; no Popunder/Social Bar;
