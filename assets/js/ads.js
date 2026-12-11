@@ -44,8 +44,9 @@ window.ADS_CONFIG = {
   function run() {
     document.querySelectorAll(".ad-slot[data-ad-slot]").forEach(function (slot) {
       if (!fill(slot)) {
-        /* No code yet: remove the empty slot so no blank box ever shows */
-        setTimeout(function () { slot.remove(); }, 4500);
+        /* No code yet: remove the empty slot at once (no blank box,
+           no delayed layout shift) */
+        slot.remove();
       }
     });
   }

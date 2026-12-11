@@ -1549,33 +1549,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      true,
@@ -1589,9 +1589,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      true,
@@ -1613,17 +1613,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      true,
@@ -1632,8 +1632,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -3199,33 +3199,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -3239,9 +3239,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      true,
@@ -3263,17 +3263,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      true,
@@ -3282,8 +3282,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -3749,33 +3749,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -3789,9 +3789,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -3813,17 +3813,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -3832,8 +3832,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -4024,33 +4024,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -4064,9 +4064,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      true,
@@ -4088,17 +4088,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      true,
@@ -4107,8 +4107,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -4299,33 +4299,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -4339,9 +4339,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -4363,17 +4363,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -4382,8 +4382,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -7306,33 +7306,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -7346,9 +7346,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -7370,17 +7370,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -7389,8 +7389,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -7581,33 +7581,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -7621,9 +7621,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -7645,17 +7645,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -7664,8 +7664,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -8956,33 +8956,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -8996,9 +8996,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -9020,17 +9020,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -9039,8 +9039,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -9781,33 +9781,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -9821,9 +9821,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -9845,17 +9845,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -9864,8 +9864,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -13356,33 +13356,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -13396,9 +13396,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -13420,17 +13420,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -13439,8 +13439,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -17481,33 +17481,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -17521,9 +17521,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -17545,17 +17545,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -17564,8 +17564,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -20781,33 +20781,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -20821,9 +20821,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -20845,17 +20845,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -20864,8 +20864,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -62306,33 +62306,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -62346,9 +62346,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      false,
@@ -62370,17 +62370,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      false,
@@ -62389,8 +62389,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,
@@ -82106,33 +82106,33 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|passe_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "indicatif|futur_anterieur": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "conditionnel|present": [
      false,
@@ -82146,9 +82146,9 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|present": [
      true,
@@ -82170,17 +82170,17 @@
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "subjonctif|plus_que_parfait": [
      false,
      false,
      false,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
     "imperatif|present": [
      true,
@@ -82189,8 +82189,8 @@
     ],
     "imperatif|passe": [
      false,
-     true,
-     true
+     false,
+     false
     ],
     "nonfinite|infinitif": false,
     "nonfinite|infinitif_passe": false,

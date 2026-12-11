@@ -7,6 +7,7 @@ import html
 import importlib.util
 import json
 import os
+import re
 import sys
 import urllib.parse
 
@@ -190,8 +191,13 @@ def irr_count(lang, rec):
 
 
 # ---------------------------------------------------------------- chrome
-def head(title, desc, path, lang_attr="en", extra_ld=None, og_title=None):
+def head(title, desc, path, lang_attr="en", extra_ld=None, og_title=None, alternates=None):
     canonical = BASE + q(path)
+    alt_html = ""
+    if alternates:
+        alt_html = "\n".join(
+            f'<link rel="alternate" hreflang="{hl}" href="{BASE}{q(p)}">'
+            for hl, p in alternates) + "\n"
     ld = ""
     if extra_ld:
         ld = '<script type="application/ld+json">' + json.dumps(extra_ld, ensure_ascii=False) + "</script>"
@@ -203,6 +209,7 @@ def head(title, desc, path, lang_attr="en", extra_ld=None, og_title=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
+{alt_html}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(og_title or title)}">
@@ -336,7 +343,12 @@ def tense_card(lang, rec, mood, tense, irr):
         persons = L["persons"]
     diff = irr.get((mood, tense), set())
     rows = ""
-    if isinstance(forms, list):
+    if forms is None:
+        note = {"fr": "Pas d'impératif : ce verbe défectif ne s'emploie pas à l'impératif.",
+                "es": "Sin imperativo para este verbo.",
+                "pt": "Sem imperativo para este verbo."}[lang]
+        rows = f'<tr><td>{e(note)}</td></tr>'
+    elif isinstance(forms, list):
         for i, f in enumerate(forms):
             cls = ' class="irr"' if i in diff else ""
             dot = ' <span class="irr-dot" aria-hidden="true">●</span>' if i in diff else ""
@@ -356,15 +368,35 @@ def verb_page(lang, rec):
     n_irr = irr_count(lang, rec)
     path = verb_url(lang, inf)
 
-    titles = {
-        "es": (f"Conjugación de {inf} — todos los tiempos | {BRAND}",
-               f"Conjugación completa de {inf} ({gloss}): presente, pretérito, subjuntivo, imperativo y todos los tiempos, con las formas irregulares marcadas."),
-        "fr": (f"Conjugaison de {inf} — tous les temps | {BRAND}",
-               f"Conjugaison complète de {inf} ({gloss}) : présent, passé composé, imparfait, futur, subjonctif, impératif et tous les temps, formes irrégulières signalées."),
-        "pt": (f"Conjugação de {inf} — todos os tempos | {BRAND}",
-               f"Conjugação completa de {inf} ({gloss}): presente, pretérito perfeito, subjuntivo, imperativo e todos os tempos, com as formas irregulares marcadas."),
-    }
-    title, desc = titles[lang]
+    pres3 = rec["tenses"][(L["moods"][0][0], "presente" if lang != "fr" else "present")][2]
+    title_variants = {
+        "es": [f"Conjugación de {inf} — todos los tiempos | {BRAND}",
+               f"Conjugación de {inf} | {BRAND}"],
+        "fr": [f"Conjugaison de {inf} — tous les temps | {BRAND}",
+               f"Conjugaison de {inf} | {BRAND}"],
+        "pt": [f"Conjugação de {inf} — todos os tempos | {BRAND}",
+               f"Conjugação de {inf} | {BRAND}"],
+    }[lang]
+    title = next((t for t in title_variants if len(t) <= 60), title_variants[-1])
+    desc_variants = {
+        "es": [f"Conjugación de {inf} ({gloss}): presente «{pres3}», pretérito, subjuntivo e imperativo. Todos los tiempos en una página, irregulares marcados en rojo.",
+               f"Conjugación completa de {inf}: presente «{pres3}», pretérito, imperfecto, futuro, subjuntivo e imperativo, con las formas irregulares marcadas en rojo.",
+               f"Conjugación de {inf} en todos los tiempos: presente «{pres3}», pretérito, subjuntivo e imperativo. Formas irregulares marcadas en rojo. Gratis, sin registro.",
+               f"Conjugación de {inf}: presente «{pres3}» y todos los tiempos y modos en una página, con las formas irregulares marcadas en rojo. Gratis y sin registro.",
+               f"Conjugación de {inf}: presente «{pres3}», pretérito, subjuntivo e imperativo, y todos los demás tiempos en una página. Irregulares en rojo."],
+        "fr": [f"Conjugaison de {inf} ({gloss}) : présent « {pres3} », passé composé, subjonctif et impératif. Tous les temps sur une page, irréguliers signalés en rouge.",
+               f"Conjugaison complète de {inf} : présent « {pres3} », passé composé, imparfait, futur, subjonctif et impératif, formes irrégulières signalées en rouge.",
+               f"Conjugaison de {inf} à tous les temps : présent « {pres3} », passé composé, subjonctif et impératif. Irréguliers signalés en rouge. Gratuit, sans inscription.",
+               f"Conjugaison de {inf} : présent « {pres3} » et tous les temps et modes sur une page, formes irrégulières signalées en rouge. Gratuit, sans inscription.",
+               f"Conjugaison de {inf} : présent « {pres3} », passé composé, subjonctif, impératif et tous les autres temps sur une page. Irréguliers en rouge."],
+        "pt": [f"Conjugação de {inf} ({gloss}): presente «{pres3}», pretérito, subjuntivo e imperativo. Todos os tempos numa página, irregulares marcados a vermelho.",
+               f"Conjugação completa de {inf}: presente «{pres3}», pretérito perfeito, imperfeito, futuro, subjuntivo e imperativo, formas irregulares a vermelho.",
+               f"Conjugação de {inf} em todos os tempos: presente «{pres3}», pretérito, subjuntivo e imperativo. Irregulares marcados a vermelho. Grátis, sem registo.",
+               f"Conjugação de {inf}: presente «{pres3}» e todos os tempos e modos numa página, com as formas irregulares marcadas a vermelho. Grátis e sem registo.",
+               f"Conjugação de {inf}: presente «{pres3}», pretérito, subjuntivo e imperativo, e todos os outros tempos numa página. Irregulares a vermelho."],
+    }[lang]
+    desc = next((d for d in desc_variants if 140 <= len(d) <= 160),
+                min(desc_variants, key=lambda d: abs(len(d) - 150)))
 
     # answer strip
     cells = []
@@ -396,12 +428,12 @@ def verb_page(lang, rec):
     chips_html = f'<div class="chips">{"".join(chips)}</div>'
 
     if n_irr == 0:
-        badge = '<span class="badge">Regular</span>'
+        badge = '<span class="badge">' + {"es": "Regular", "fr": "Régulier", "pt": "Regular"}[lang] + '</span>'
         reg_txt = {"es": "Este verbo es completamente regular: sigue el patrón de su terminación en todos los tiempos.",
                    "fr": "Ce verbe est entièrement régulier : il suit le modèle de sa terminaison à tous les temps.",
                    "pt": "Este verbo é totalmente regular: segue o padrão da sua terminação em todos os tempos."}[lang]
     else:
-        badge = '<span class="badge irr">Irregular</span>'
+        badge = '<span class="badge irr">' + {"es": "Irregular", "fr": "Irrégulier", "pt": "Irregular"}[lang] + '</span>'
         reg_txt = {"es": f"Este verbo tiene {n_irr} formas que se salen del patrón regular, marcadas en rojo con ●.",
                    "fr": f"Ce verbe compte {n_irr} formes qui s'écartent du modèle régulier, signalées en rouge par ●.",
                    "pt": f"Este verbo tem {n_irr} formas fora do padrão regular, marcadas a vermelho com ●."}[lang]
@@ -477,6 +509,12 @@ def verb_page(lang, rec):
     rel_title = {"es": "Verbos relacionados", "fr": "Verbes proches", "pt": "Verbos relacionados"}[lang]
 
     ld = [{
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Verb Conjugator", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": L["native"], "item": BASE + f"/{lang}/"},
+            {"@type": "ListItem", "position": 3, "name": inf, "item": BASE + q(path)}],
+    }, {
         "@context": "https://schema.org", "@type": "DefinedTerm",
         "name": inf, "inDefinedTermSet": f"{BASE}/{lang}/",
         "description": desc,
@@ -594,12 +632,12 @@ def lang_home(lang):
     }[lang]
 
     if lang == "es":
-        title = "Conjugador de verbos en español — todos los tiempos | Verb Conjugator"
-        desc = "Conjuga cualquier verbo en español: presente, pretérito, imperfecto, futuro, subjuntivo e imperativo. 500 verbos con tablas completas y las formas irregulares marcadas."
+        title = "Conjugador de verbos en español | Verb Conjugator"
+        desc = "Conjuga verbos en español: 500 fichas completas con presente, pretérito, subjuntivo e imperativo, formas irregulares en rojo y conjugador regular para el resto."
         h1 = "Conjugador de verbos en <span>español</span>"
         lede = "Escribe un infinitivo y obtén su conjugación completa: todos los modos y tiempos, con las formas irregulares marcadas en rojo. 500 verbos con ficha propia y un conjugador de patrones regulares para cualquier otro."
-        search_label = "Busca un verbo en español"
-        placeholder = "hablar, tener, ser, ir…"
+        search_label = "Busca un verbo o una forma en español"
+        placeholder = "hablar, tener… o una forma: fui, tengo, era…"
         nomatch = 'Sin ficha para ese verbo. Prueba el <a href="#conjugador" data-reg-link>conjugador regular</a>: conjuga el patrón de cualquier infinitivo.'
         top_title = "Los verbos más buscados"
         all_link = "Ver los 500 verbos de la A a la Z →"
@@ -610,12 +648,12 @@ def lang_home(lang):
         tool_err = "Escribe un infinitivo acabado en -ar, -er o -ir."
         tool_ph = "amar, temer, partir…"
     elif lang == "fr":
-        title = "Conjugaison des verbes français — tous les temps | Verb Conjugator"
-        desc = "Conjuguez n'importe quel verbe français : présent, passé composé, imparfait, futur, subjonctif, impératif. 500 verbes avec tableaux complets et formes irrégulières signalées."
+        title = "Conjugaison des verbes français | Verb Conjugator"
+        desc = "Conjuguez les verbes français : 500 fiches complètes, présent, passé composé, subjonctif, impératif, formes irrégulières en rouge et conjugueur régulier."
         h1 = "Conjugaison des verbes <span>français</span>"
         lede = "Tapez un infinitif et obtenez sa conjugaison complète : tous les modes et tous les temps, avec les formes irrégulières signalées en rouge. 500 verbes avec leur page complète, plus un conjugueur de modèles réguliers pour tous les autres."
-        search_label = "Cherchez un verbe français"
-        placeholder = "parler, être, avoir, aller…"
+        search_label = "Cherchez un verbe ou une forme en français"
+        placeholder = "parler, être… ou une forme : suis, allais, fait…"
         nomatch = 'Pas de fiche pour ce verbe. Essayez le <a href="#conjugueur" data-reg-link>conjugueur régulier</a> : il conjugue le modèle de n\'importe quel infinitif.'
         top_title = "Les verbes les plus cherchés"
         all_link = "Voir les 500 verbes de A à Z →"
@@ -626,12 +664,12 @@ def lang_home(lang):
         tool_err = "Tapez un infinitif en -er, -ir, -re ou -oir."
         tool_ph = "aimer, finir, vendre, recevoir…"
     else:
-        title = "Conjugação de verbos em português — todos os tempos | Verb Conjugator"
-        desc = "Conjugue qualquer verbo em português: presente, pretérito perfeito, imperfeito, futuro, subjuntivo, imperativo e infinitivo pessoal. 500 verbos com tabelas completas e formas irregulares marcadas."
+        title = "Conjugação de verbos em português | Verb Conjugator"
+        desc = "Conjugue verbos em português: 500 fichas completas com presente, pretérito, subjuntivo, imperativo e infinitivo pessoal, irregulares a vermelho. Grátis."
         h1 = "Conjugação de verbos em <span>português</span>"
         lede = "Escreva um infinitivo e veja a conjugação completa: todos os modos e tempos — incluindo o infinitivo pessoal — com as formas irregulares marcadas a vermelho. 500 verbos com ficha completa e um conjugador de padrões regulares para qualquer outro."
-        search_label = "Procure um verbo em português"
-        placeholder = "falar, fazer, ser, ir…"
+        search_label = "Procure um verbo ou uma forma em português"
+        placeholder = "falar, fazer… ou uma forma: fiz, sou, era…"
         nomatch = 'Sem ficha para esse verbo. Experimente o <a href="#conjugador" data-reg-link>conjugador regular</a>: conjuga o padrão de qualquer infinitivo.'
         top_title = "Os verbos mais procurados"
         all_link = "Ver os 500 verbos de A a Z →"
@@ -670,7 +708,7 @@ def lang_home(lang):
                ("¿Cómo sé si una forma es irregular?", "Las formas que se salen del patrón regular de su terminación van en rojo con ● en cada tabla, y cada ficha lleva la etiqueta «Regular» o «Irregular»."),
                ("¿Qué personas muestran las tablas?", "Yo, tú, él/ella/usted, nosotros, vosotros y ellos/ellas/ustedes: la conjugación completa con vosotros, como se usa en España.")],
         "fr": [("Combien de verbes puis-je conjuguer ici ?", "500 verbes avec une page complète — les plus utilisés et les plus cherchés du français — et n'importe quel verbe régulier grâce au conjugueur de modèles de cette page."),
-               ("Comment repérer une forme irrégulière ?", "Les formes qui s'écartent du modèle régulier sont en rouge avec ● dans chaque tableau, et chaque fiche porte la mention « Regular » ou « Irregular »."),
+               ("Comment repérer une forme irrégulière ?", "Les formes qui s'écartent du modèle régulier sont en rouge avec ● dans chaque tableau, et chaque fiche porte la mention « Régulier » ou « Irrégulier »."),
                ("Le passé simple est-il inclus ?", "Oui, pour les 500 verbes : présent, imparfait, passé simple, futur, conditionnel, subjonctif, impératif et tous les temps composés.")],
         "pt": [("Quantos verbos posso conjugar aqui?", "500 verbos com ficha completa — os mais usados e procurados do português — e qualquer verbo regular com o conjugador de padrões desta página."),
                ("Como sei se uma forma é irregular?", "As formas fora do padrão regular aparecem a vermelho com ● em cada tabela, e cada ficha traz a etiqueta «Regular» ou «Irregular»."),
@@ -723,7 +761,7 @@ def lang_home(lang):
 <script src="/assets/js/search.js" defer></script>
 {footer(note)}
 """
-    return head(title, desc, path, lang, ld) + body
+    return head(title, desc, path, lang, ld, alternates=[("es", "/es/"), ("fr", "/fr/"), ("pt", "/pt/"), ("x-default", "/")]) + body
 
 
 # ---------------------------------------------------------------- A–Z index
@@ -740,9 +778,9 @@ def az_index(lang):
             f'<a href="{q(verb_url(lang, v["infinitive"]))}"><span class="v">{e(v["infinitive"])}</span>'
             f'<span class="g">{e(GLOSSES[lang][v["infinitive"]])}</span></a>' for v in letters[letter])
         blocks.append(f'<h2 class="letter-head">{e(letter)}</h2><div class="verb-grid">{grid}</div>')
-    titles = {"es": ("Todos los verbos en español — A a la Z", "Los 500 verbos en español con ficha completa, ordenados de la A a la Z."),
-              "fr": ("Tous les verbes français — de A à Z", "Les 500 verbes français avec page complète, classés de A à Z."),
-              "pt": ("Todos os verbos em português — de A a Z", "Os 500 verbos em português com ficha completa, ordenados de A a Z.")}
+    titles = {"es": ("Todos los verbos en español — A a la Z", "Todos los verbos en español, de la A a la Z: las 500 fichas completas con todos los tiempos y modos, el significado en inglés y las formas irregulares marcadas."),
+              "fr": ("Tous les verbes français — de A à Z", "Tous les verbes français, de A à Z : les 500 fiches complètes avec tous les temps et modes, le sens en anglais et les formes irrégulières signalées en rouge."),
+              "pt": ("Todos os verbos em português — de A a Z", "Todos os verbos em português, de A a Z: as 500 fichas completas com todos os tempos e modos, o significado em inglês e as formas irregulares marcadas.")}
     title, desc = titles[lang]
     h1 = {"es": "Todos los verbos en <span>español</span>", "fr": "Tous les verbes <span>français</span>",
           "pt": "Todos os verbos em <span>português</span>"}[lang]
@@ -762,7 +800,33 @@ def explainer_page(lang, x):
     L = LANGS[lang]
     path = f"/{lang}/{L['tense_dir']}/{x['slug']}/"
     title = f"{x['title']} — {L['native']} | {BRAND}"
-    desc = x["use"][:155]
+    if len(title) > 60:
+        title = f"{x['title']} — {L['native']}"
+    if len(title) > 60:
+        title = x["title"]
+    # description: whole sentences from the explainer's own "use" text,
+    # fitted to 140-160 chars (never truncated mid-word)
+    desc = ""
+    for sentence in re.split(r"(?<=[.!?])\s+", x["use"]):
+        cand = (desc + " " + sentence).strip() if desc else sentence
+        if len(cand) <= 160:
+            desc = cand
+        elif desc:
+            break
+        else:  # first sentence alone is too long: cut at a clause boundary
+            cut = max(sentence.rfind(sep, 0, 160) for sep in (", ", ": ", "; "))
+            desc = sentence[:cut].rstrip(",;:") + "." if cut >= 130 else sentence[:157].rsplit(" ", 1)[0] + "…"
+            break
+        if len(desc) >= 140:
+            break
+    if len(desc) < 140:
+        suffixes = {"es": [" Con ejemplos completos y la formación paso a paso.",
+                           " Con ejemplos y formación paso a paso.", " Con ejemplos completos."],
+                    "fr": [" Avec exemples complets et formation pas à pas.",
+                           " Avec exemples et formation pas à pas.", " Avec exemples complets."],
+                    "pt": [" Com exemplos completos e a formação passo a passo.",
+                           " Com exemplos e formação passo a passo.", " Com exemplos completos."]}[lang]
+        desc += next((x2 for x2 in suffixes if 140 <= len(desc) + len(x2) <= 160), suffixes[-1])
     formation = "".join(f"<li>{e(f)}</li>" for f in x["formation"])
     tables = []
     by_inf = {v["infinitive"]: v for v in DATA[lang]}
@@ -807,9 +871,9 @@ def explainer_page(lang, x):
 
 # ---------------------------------------------------------------- root home
 def root_home():
-    title = "Verb Conjugator — Spanish, French & Portuguese conjugations | Verb Conjugator"
-    desc = ("Conjugate any verb in Spanish, French and Portuguese: full tables for every tense and mood, "
-            "irregular forms highlighted, 500 verbs per language plus a regular-pattern conjugator for the rest.")
+    title = "Verb Conjugator — Spanish, French & Portuguese verbs"
+    desc = ("Full conjugation tables for 500 verbs each in Spanish, French and Portuguese: every mood "
+            "and tense, irregular forms highlighted, plus quizzes and explainers.")
     lang_cards = "".join(
         f'<a class="lang-card" href="/{code}/"><span class="lc-name">{e(L["native"])}</span>'
         f'<span class="lc-sub">{e(sub)}</span></a>'
@@ -844,7 +908,7 @@ def root_home():
 <section class="hero hero-band bleed">
 <p class="eyebrow">Spanish · French · Portuguese</p>
 <h1>Every verb. Every tense. <span>One page.</span></h1>
-<p class="lede">Full conjugation tables for the 500 most-used verbs in Spanish, French and Portuguese —
+<p class="lede">Full conjugation tables for 500 of the most-used verbs in Spanish, French and Portuguese —
 indicative, subjunctive, conditional, imperative and the non-finite forms — with every irregular form
 highlighted, plus a regular-pattern conjugator for any other verb.</p>
 <div class="lang-cards">{lang_cards}</div>
@@ -856,7 +920,7 @@ highlighted, plus a regular-pattern conjugator for any other verb.</p>
 <section class="band band-tint bleed"><p class="eyebrow">02 · Search</p><h2>How it works</h2>
 <div class="steps">
 <div class="step"><strong>1 · Pick your language</strong>Spanish, French or Portuguese — each with its own native interface and its own 500-verb library.</div>
-<div class="step"><strong>2 · Search the infinitive</strong>Accent-insensitive search: “etre” finds être, “oir” finds oír.</div>
+<div class="step"><strong>2 · Search the infinitive — or any form</strong>Accent-insensitive search: “etre” finds être, and a conjugated form like “fui” or “suis” finds its verb.</div>
 <div class="step"><strong>3 · Read the whole table</strong>Every mood and tense on one page. Forms that break the regular pattern are marked in red.</div>
 </div></section>
 <p class="eyebrow">03 · Questions</p>
@@ -865,16 +929,16 @@ highlighted, plus a regular-pattern conjugator for any other verb.</p>
 </main>
 {footer(note)}
 """
-    return head(title, desc, "/", "en", ld) + body
+    return head(title, desc, "/", "en", ld, alternates=[("es", "/es/"), ("fr", "/fr/"), ("pt", "/pt/"), ("x-default", "/")]) + body
 
 
 def about_page():
     title = "About & data sources | Verb Conjugator"
-    desc = "How Verb Conjugator's tables are built: open conjugation datasets, licences, cross-checks and orthography choices."
+    desc = "How Verb Conjugator's tables are built: open conjugation datasets, licences, independent cross-checks, golden checks and the orthography choices we made."
     body = f"""{header("/about/")}
 <main>
 <section class="hero"><h1>About <span>Verb Conjugator</span></h1>
-<p class="lede">Verb Conjugator gives the full conjugation of the 500 most-used verbs in Spanish, French and
+<p class="lede">Verb Conjugator gives the full conjugation of 500 of the most-used verbs in Spanish, French and
 Portuguese — every mood and tense on one page, irregular forms highlighted — plus tense explainers written
 natively in each language and a regular-pattern conjugator for verbs beyond the 500.</p></section>
 <section><h2>Where the data comes from</h2>
@@ -915,7 +979,7 @@ from OpenSubtitles via FrequencyWords. This site ships generated factual tables,
 
 def privacy_page():
     title = "Privacy | Verb Conjugator"
-    desc = "Verb Conjugator privacy: no accounts, no sign-up, conjugation tables generated from open data."
+    desc = "Verb Conjugator privacy: no accounts, no sign-up, tools that run in your browser, quiz scores kept only on your device, and what advertising may store."
     body = f"""{header()}
 <main>
 <section class="hero"><h1>Privacy</h1></section>
@@ -946,7 +1010,7 @@ def not_found():
 </main>
 {footer("")}
 """
-    return head("404 — Verb Conjugator", "Page not found.", "/404.html", "en") + body
+    return head("404 — Verb Conjugator", "That page does not exist on Verb Conjugator. Pick Spanish, French or Portuguese to search 500 full conjugation tables per language, free with no sign-up.", "/404.html", "en") + body
 
 
 # ---------------------------------------------------------------- quiz
@@ -960,8 +1024,8 @@ QUIZ_TENSES = {
 
 QUIZ_STRINGS = {
     "es": dict(
-        title="Quiz de conjugación en español — practica los 500 verbos | Verb Conjugator",
-        desc="Quiz gratuito de conjugación en español: escribe la forma correcta en presente y pretérito de los 500 verbos, con corrección al instante, puntuación y racha guardadas solo en tu navegador.",
+        title="Quiz de conjugación en español | Verb Conjugator",
+        desc="Quiz gratuito de conjugación en español: escribe la forma en presente y pretérito de los 500 verbos, con corrección al instante y racha en el navegador.",
         kicker="Modo práctica", h1='Del vistazo a la memoria: <span>quiz de conjugación</span>',
         lede="Ver las tablas ayuda; escribir las formas las fija. Este quiz te pide una forma — verbo, tiempo y persona — y te corrige al instante. Las preguntas salen de las mismas tablas verificadas de este sitio: ni una forma inventada. Es gratis y sin registro.",
         honest="Con honestidad: el quiz entrena la escritura de las formas, no la conversación ni la escucha. Tu puntuación y tu racha se guardan solo en este navegador; nadie más las ve.",
@@ -995,8 +1059,8 @@ QUIZ_STRINGS = {
              ("¿El quiz es gratis?", "Sí, como todo el sitio: gratis y sin registro.")],
     ),
     "fr": dict(
-        title="Quiz de conjugaison française — entraînez-vous sur les 500 verbes | Verb Conjugator",
-        desc="Quiz gratuit de conjugaison française : écrivez la forme correcte au présent et au passé composé des 500 verbes, correction immédiate, score et série gardés uniquement dans votre navigateur.",
+        title="Quiz de conjugaison française | Verb Conjugator",
+        desc="Quiz gratuit de conjugaison française : écrivez la forme correcte au présent et au passé composé des 500 verbes, correction immédiate, score dans le navigateur.",
         kicker="Mode entraînement", h1='Des tableaux à la mémoire : <span>quiz de conjugaison</span>',
         lede="Lire les tableaux aide ; écrire les formes les ancre. Ce quiz vous demande une forme — verbe, temps et personne — et vous corrige aussitôt. Les questions viennent des mêmes tableaux vérifiés que ce site : aucune forme inventée. C'est gratuit et sans inscription.",
         honest="En toute honnêteté : le quiz entraîne l'écriture des formes, pas la conversation ni l'écoute. Votre score et votre série sont gardés uniquement dans ce navigateur ; personne d'autre ne les voit.",
@@ -1030,8 +1094,8 @@ QUIZ_STRINGS = {
              ("Le quiz est-il gratuit ?", "Oui, comme tout le site : gratuit et sans inscription.")],
     ),
     "pt": dict(
-        title="Quiz de conjugação em português — pratique os 500 verbos | Verb Conjugator",
-        desc="Quiz gratuito de conjugação em português: escreva a forma correta no presente e no pretérito perfeito dos 500 verbos, com correção imediata, pontuação e sequência guardadas apenas no seu navegador.",
+        title="Quiz de conjugação em português | Verb Conjugator",
+        desc="Quiz gratuito de conjugação em português: escreva a forma no presente e no pretérito perfeito dos 500 verbos, correção imediata e sequência no navegador.",
         kicker="Modo de prática", h1='Das tabelas para a memória: <span>quiz de conjugação</span>',
         lede="Ver as tabelas ajuda; escrever as formas fixa-as. Este quiz pede-lhe uma forma — verbo, tempo e pessoa — e corrige na hora. As perguntas vêm das mesmas tabelas verificadas deste site: nenhuma forma inventada. É grátis e sem registo.",
         honest="Com honestidade: o quiz treina a escrita das formas, não a conversação nem a audição. A sua pontuação e a sua sequência ficam guardadas apenas neste navegador; mais ninguém as vê.",
@@ -1072,7 +1136,7 @@ MASTERY_PATH = {"es": "progreso", "fr": "progres", "pt": "progresso"}
 MASTERY_STRINGS = {
     "es": dict(
         title="Mi mapa de dominio — español | Verb Conjugator",
-        desc="Tu mapa de dominio en español: porcentaje de formas dominadas por tiempo, sesiones y racha de días, calculado solo de tu historial del quiz guardado en este navegador.",
+        desc="Tu mapa de dominio en español: porcentaje de formas dominadas por tiempo, sesiones y racha de días, calculado solo de tu historial del quiz en este navegador.",
         kicker="Tu progreso", h1='Mapa de dominio: <span>español</span>',
         lede="El porcentaje de cada tiempo sale solo de tus respuestas guardadas en este navegador: formas en las cajas 4 y 5 de Leitner entre todas las formas que has intentado en ese tiempo. Sin cuentas y sin inventar nada: si aún no has practicado, el mapa lo dice.",
         empty="Todavía no hay práctica guardada en este navegador. Haz primero el quiz y tu mapa se irá llenando con tus propias respuestas.",
@@ -1081,7 +1145,7 @@ MASTERY_STRINGS = {
         sessions="Sesiones: {n}", streak="Racha de días: {s}", back="← Volver al quiz"),
     "fr": dict(
         title="Ma carte de maîtrise — français | Verb Conjugator",
-        desc="Votre carte de maîtrise en français : pourcentage de formes maîtrisées par temps, séances et série de jours, calculé uniquement depuis l'historique du quiz gardé dans ce navigateur.",
+        desc="Votre carte de maîtrise en français : formes maîtrisées par temps, séances et série de jours, calculés uniquement depuis l'historique du quiz de ce navigateur.",
         kicker="Votre progression", h1='Carte de maîtrise : <span>français</span>',
         lede="Le pourcentage de chaque temps vient uniquement de vos réponses gardées dans ce navigateur : formes dans les boîtes 4 et 5 de Leitner, sur toutes les formes essayées à ce temps. Aucun compte, rien d'inventé : sans entraînement, la carte le dit.",
         empty="Aucun entraînement gardé dans ce navigateur pour l'instant. Faites d'abord le quiz : votre carte se remplira avec vos propres réponses.",
@@ -1090,7 +1154,7 @@ MASTERY_STRINGS = {
         sessions="Séances : {n}", streak="Série de jours : {s}", back="← Retour au quiz"),
     "pt": dict(
         title="O meu mapa de domínio — português | Verb Conjugator",
-        desc="O seu mapa de domínio em português: percentagem de formas dominadas por tempo, sessões e sequência de dias, calculada só do seu histórico do quiz guardado neste navegador.",
+        desc="O seu mapa de domínio em português: percentagem de formas dominadas por tempo, sessões e sequência de dias, calculada só do seu histórico do quiz no navegador.",
         kicker="O seu progresso", h1='Mapa de domínio: <span>português</span>',
         lede="A percentagem de cada tempo vem só das suas respostas guardadas neste navegador: formas nas caixas 4 e 5 de Leitner entre todas as formas que tentou nesse tempo. Sem contas e sem inventar nada: se ainda não praticou, o mapa diz isso mesmo.",
         empty="Ainda não há prática guardada neste navegador. Faça primeiro o quiz e o seu mapa vai enchendo com as suas próprias respostas.",
@@ -1237,8 +1301,31 @@ def main():
         urls.append(f"/{lang}/")
         write(f"/{lang}/{L['dir_word']}/index.html", az_index(lang))
         urls.append(f"/{lang}/{L['dir_word']}/")
-        index = [{"i": v["infinitive"], "g": GLOSSES[lang][v["infinitive"]],
-                  "u": q(verb_url(lang, v["infinitive"]))} for v in DATA[lang]]
+        index = []
+        for v in DATA[lang]:
+            # form-search (deconjugation) index: every simple form of the
+            # verb, so "fui" / "suis" / "fiz" find their infinitive.
+            seen, forms_idx = set(), []
+            for (mood, tense), val in v["tenses"].items():
+                if mood == "nonfinite":
+                    items = [(k2, v2) for k2, v2 in val.items()]
+                else:
+                    items = [(tense, val)]
+                for tname, forms in items:
+                    key = f"{mood}|{tname}" if mood != "nonfinite" else f"nonfinite|{tname}"
+                    for pi, f in enumerate(forms if isinstance(forms, list) else [forms]):
+                        if not f or " " in f or (f, key) in seen:
+                            continue
+                        seen.add((f, key))
+                        forms_idx.append([f, key, pi])
+            index.append({"i": v["infinitive"], "g": GLOSSES[lang][v["infinitive"]],
+                          "u": q(verb_url(lang, v["infinitive"])), "f": forms_idx})
+        # tense keys repeat tens of thousands of times: ship them once
+        keys = sorted({e[1] for v in index for e in v["f"]})
+        kpos = {k: n for n, k in enumerate(keys)}
+        for v in index:
+            v["f"] = [[f, kpos[k], pi] for f, k, pi in v["f"]]
+        index = {"keys": keys, "verbs": index}
         write(f"/{lang}/verbs-index.json", json.dumps(index, ensure_ascii=False))
         write(f"/{lang}/quiz/index.html", quiz_page(lang))
         urls.append(f"/{lang}/quiz/")

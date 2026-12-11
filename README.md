@@ -1,6 +1,6 @@
 # Verb Conjugator
 
-Full conjugation tables for the 500 most-used verbs in **Spanish, French and
+Full conjugation tables for 500 of the most-used verbs in **Spanish, French and
 Portuguese** — every mood and tense on one page, irregular forms highlighted —
 plus native tense explainers and a client-side regular-pattern conjugator for
 any other verb.
@@ -24,6 +24,11 @@ any other verb.
 - `tests/golden_check.py` — 118 hand-verified reference forms (all pass).
 - `assets/js/regular.js` — the regular-pattern conjugator (mirrors
   paradigms.py; tested against the dataset in `tests/regular.test.mjs`).
+- Form search (deconjugation): the language-home search also matches any
+  conjugated form (`fui`, `suis`, `fiz`) and shows its tense/person;
+  index completeness is exhaustively tested in `tests/search.test.mjs`.
+- `tests/audit_11dec.py` — exhaustive rule verification of every
+  rule-determined cell (453,540 checks). See `REVIEW_11DEC.md`.
 - Quiz / tutor mode — `/{es,fr,pt}/quiz/` pages + `assets/js/quiz.js`:
   drills generated only from the site's own tables (build.py emits
   `/{lang}/quiz-data.json` from the same dataset records; present indicative

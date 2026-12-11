@@ -1,4 +1,9 @@
-# CHAIN OWED — Verb Conjugator (built 7 Dec 2026, local-complete)
+# CHAIN OWED — Verb Conjugator (built 7 Dec 2026; LIVE since — see REVIEW_11DEC.md)
+
+> Update 11 Dec 2026: GitHub repo + Cloudflare Pages are done and the site
+> is live at https://verb-conjugator.pages.dev. Still owed from the list
+> below: Adsterra registration/keys (none in the 9 Dec inventory), GA4
+> property; GSC/Bing submission state to confirm in console.
 
 Site is fully built and verified locally (1,532 pages, 500 verbs × 3
 languages). It is **not live yet**. Remaining chain, in order — all steps
