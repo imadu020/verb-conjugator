@@ -77,9 +77,10 @@ Halal clean: language reference only. Counts recomputed, not copied:
    "passé composé", "infinitivo pessoal")
 
 ## Deferred / parked
-- GSC + Bing sitemap submission and IndexNow retry from owner session
-  (api.indexnow.org returned 403 from this VM in the masterpiece pass;
-  key file verified live). GA4 property still absent (no tag invented).
+- GSC + Bing sitemap submission from owner session (IndexNow itself
+  succeeded this pass: one batch of all 1,538 changed URLs, HTTP 200 —
+  the masterpiece pass had seen 403 from this VM; key file verified live).
+  GA4 property still absent (no tag invented).
 - Adsterra registration + own keys (owner console chain).
 - Example sentences and >500 verbs/language: need verified data, not padding.
 - English per-verb titles: deliberately not churned; revisit only with
