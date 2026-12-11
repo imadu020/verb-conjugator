@@ -330,6 +330,16 @@ def faq_ld(pairs):
     }
 
 
+
+def pronoun_form(lang, person, form):
+    """Pronoun + form as written French/Spanish/Portuguese: FR je elides
+    before a vowel (j'ai, j'aime) and h muet (j'habite), never before
+    h aspire (je hurle). Other languages/persons join with a space."""
+    if lang == "fr" and person == "je" and form:
+        if form[0].lower() in "aeiouyàâéèêëîïôöùûü" or form.startswith(("habill", "habitu", "habit")):
+            return "j'" + form
+    return f"{person} {form}"
+
 # ---------------------------------------------------------------- tables
 def tense_card(lang, rec, mood, tense, irr):
     L = LANGS[lang]
@@ -405,8 +415,8 @@ def verb_page(lang, rec):
         cells.append(
             f'<div class="answer-cell"><span class="answer-label">{e(label)}</span>'
             f'<span class="answer-big">{e(forms[2])}</span>'
-            f'<span class="answer-sub">{e(L["persons"][0])} {e(forms[0])} · '
-            f'{e(L["persons"][3])} {e(forms[3])}</span></div>')
+            f'<span class="answer-sub">{e(pronoun_form(lang, L["persons"][0], forms[0]))} · '
+            f'{e(pronoun_form(lang, L["persons"][3], forms[3]))}</span></div>')
     strip = f'<div class="answer-grid">{"".join(cells)}</div>'
 
     # non-finite chips
@@ -461,7 +471,7 @@ def verb_page(lang, rec):
                         'conjuga-se por pessoas. <a href="/pt/tempos/infinitivo-pessoal/">Como e quando usá-lo</a>.</p>')
 
     pres = rec["tenses"][(L["moods"][0][0], "presente" if lang != "fr" else "present")]
-    pres_line = ", ".join(f"{L['persons'][i]} {pres[i]}" for i in range(6))
+    pres_line = ", ".join(pronoun_form(lang, L["persons"][i], pres[i]) for i in range(6))
     part_key = {"es": "participio", "fr": "participe_passe", "pt": "participio"}[lang]
     part_val = nf[part_key]
     if isinstance(part_val, list):

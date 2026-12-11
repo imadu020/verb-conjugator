@@ -55,7 +55,9 @@ dizer…valer) — all matched standard references. Prior cross-engine check
    (regular-pattern tool is labelled as such everywhere it appears).
 5. FR badge said English "Regular/Irregular" → "Régulier/Irrégulier"
    (page + FAQ).
-6. Empty ad slots removed after 4.5 s (layout shift) → removed at once.
+6. FR elision: answer strip/FAQ/speak line wrote "je ai pu" / "je aime";
+   now j'ai / j'aime / j'habite, with h aspiré preserved (je hurle).
+7. Empty ad slots removed after 4.5 s (layout shift) → removed at once.
 
 ## Competitor analysis (ideas only)
 SpanishDict / Reverso / Le Conjugueur / Verbix class: wider verb counts,
