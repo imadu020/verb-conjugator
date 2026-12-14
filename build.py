@@ -30,7 +30,7 @@ def _load(path, name):
 
 GLOSSES = _load(os.path.join(ROOT, "data", "glosses.py"), "glosses").GLOSSES
 
-GSC_META = '<meta name="google-site-verification" content="uQ9xg8imZjGIWRIGJfR53kr6HFTTFuTXsKVx3HOzB7U">'
+GSC_META = '<meta name="google-site-verification" content="uQ9xg8imZjGIWRIGJfR53kr6HFTTFuTXsKVx3HOzB7U">\n<meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">'
 BING_META = '<meta name="msvalidate.01" content="E5F879FBB833435C6F9525BAB29B8A7B">'
 
 LANGS = {
