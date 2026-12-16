@@ -318,3 +318,16 @@ table.data thead th { background: var(--tint-2); color: var(--brand-dark); }
 @media (max-width:760px){.ad-slot[data-ad-slot="page-top"]{display:none}}
 .ad-slot{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .ad-slot iframe,.ad-slot img{max-width:100%}
+
+/* Design rebuild 16 Dec batch6 — conjugation table: ruled rows in the hero,
+   verb panel set like a textbook table head. Deep teal stays hard. */
+.hero-band{background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),linear-gradient(155deg,#004D52,var(--brand-deep) 66%)}
+.eyebrow,.kicker{letter-spacing:.03em;text-transform:none;font-weight:700}
+.hero-panel-head{border-bottom:3px solid #FFB300}
+.hp-verb{font-variant-numeric:tabular-nums}
+.lang-card{border-top:6px solid #FFB300;transition:transform .18s ease,box-shadow .18s ease}
+.lang-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(0,54,58,.5)}
+table{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #FFB300;outline-offset:2px}
+::selection{background:#FFB300;color:#14201F}
+@media (prefers-reduced-motion:reduce){.lang-card{transition:none}.lang-card:hover{transform:none}}
