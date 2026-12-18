@@ -331,3 +331,10 @@ table{font-variant-numeric:tabular-nums}
 :focus-visible{outline:3px solid #FFB300;outline-offset:2px}
 ::selection{background:#FFB300;color:#14201F}
 @media (prefers-reduced-motion:reduce){.lang-card{transition:none}.lang-card:hover{transform:none}}
+
+/* Human rounded type 18 Dec: Nunito headings/logo, Source Sans 3 body */
+body{font-family:"Source Sans 3",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,h4,.logo,.brand,.site-title,.nav-brand,.hp-title,.hero-title,.page-title,.card-title{font-family:"Nunito","Source Sans 3",sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1.12!important}
+.logo,.brand,.site-title{font-weight:900}
+.eyebrow,.kicker,.overline,.section-label{font-family:"Nunito","Source Sans 3",sans-serif!important;font-weight:700;letter-spacing:0;text-transform:none;font-style:normal}
+button,.btn,.button,input[type="submit"]{font-family:"Nunito","Source Sans 3",sans-serif;font-weight:700;letter-spacing:0}
